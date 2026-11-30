@@ -1,15 +1,14 @@
 {
-  "name": "Sakura Chase",
-  "seal": "桜",
-  "tagline": "Korea and Japan, cherry blossoms waiting in the north",
+  "name": "Lantern Road",
+  "tagline": "Rice terraces, karst rivers and lantern-lit Hoi An",
   "start": "2027-04-13",
-  "end": "2027-04-29",
+  "end": "2027-04-27",
   "departure": {
-    "label": "We fly Monday 12 April, 23:45",
-    "flight": "El Al LY077 · Tel Aviv → Seoul, lands Tue 13 Apr 15:20",
-    "to": "Seoul"
+    "label": "We fly Monday night 12 April (about 00:05)",
+    "flight": "Arkia · Tel Aviv → Hanoi, lands Tue 13 Apr about 16:30. Times not final until booked.",
+    "to": "Hanoi"
   },
-  "timezone": "Asia/Seoul",
+  "timezone": "Asia/Ho_Chi_Minh",
   "homeTimezone": "Asia/Jerusalem",
   "homeName": "Tel Aviv",
   "people": [
@@ -17,17 +16,16 @@
     "Gabush"
   ],
   "homeCurrency": "ILS",
+  "tabs": {
+    "today": "Hôm nay",
+    "money": "Tiền",
+    "phrases": "Nói"
+  },
   "currencies": {
-    "KRW": {
-      "symbol": "₩",
-      "name": "won",
-      "perHome": 390,
-      "decimals": 0
-    },
-    "JPY": {
-      "symbol": "¥",
-      "name": "yen",
-      "perHome": 41,
+    "VND": {
+      "symbol": "₫",
+      "name": "dong",
+      "perHome": 6850,
       "decimals": 0
     },
     "ILS": {
@@ -44,363 +42,268 @@
     }
   },
   "cities": {
-    "seoul": {
-      "name": "Seoul",
-      "local": "서울",
-      "currency": "KRW",
-      "maps": "naver",
-      "language": "ko",
-      "hotel": {
-        "name": "Nine Tree by Parnas Seoul Insadong",
-        "address": "49 Insadong-gil, Jongno-gu, Seoul 03145"
-      }
-    },
-    "gyeongju": {
-      "name": "Gyeongju",
-      "local": "경주",
-      "currency": "KRW",
-      "maps": "naver",
-      "language": "ko",
-      "hotel": {
-        "name": "Hwangnamkwan Hanok Village",
-        "address": "1038 Poseok-ro, Gyeongju"
-      }
-    },
-    "busan": {
-      "name": "Busan",
-      "local": "부산",
-      "currency": "KRW",
-      "maps": "naver",
-      "language": "ko",
-      "hotel": {
-        "name": "Shilla Stay Haeundae",
-        "address": "46 Haeundae-ro 570beon-gil, Haeundae-gu, Busan"
-      }
-    },
-    "hirosaki": {
-      "name": "Hirosaki",
-      "local": "弘前",
-      "currency": "JPY",
+    "hanoi": {
+      "name": "Hanoi",
+      "local": "Hà Nội",
+      "currency": "VND",
       "maps": "google",
-      "language": "ja",
+      "language": "vi",
       "hotel": {
-        "name": "Dormy Inn Hirosaki",
-        "address": "71-1 Honcho, Hirosaki, Aomori 036-8203",
-        "note": "Natural hot-spring bath on site"
+        "name": "La Siesta Premium Hang Be",
+        "address": "27 Hang Be, Hoan Kiem, Hanoi, Vietnam"
       }
     },
-    "tokyo": {
-      "name": "Tokyo",
-      "local": "東京",
-      "currency": "JPY",
+    "sapa": {
+      "name": "Sapa",
+      "local": "Sa Pa",
+      "currency": "VND",
       "maps": "google",
-      "language": "ja",
+      "language": "vi",
       "hotel": {
-        "name": "Mitsui Garden Hotel Nihonbashi Premier",
-        "address": "3-4-4 Nihonbashimuromachi, Chuo-ku, Tokyo 103-0022"
+        "name": "Pao's Sapa Leisure Hotel",
+        "address": "Muong Hoa Street, Sa Pa, Lao Cai, Vietnam"
+      }
+    },
+    "ninhbinh": {
+      "name": "Ninh Binh",
+      "local": "Ninh Bình",
+      "currency": "VND",
+      "maps": "google",
+      "language": "vi",
+      "hotel": {
+        "name": "Tam Coc Garden",
+        "address": "Hai Nham, Ninh Hai, Hoa Lu, Ninh Binh, Vietnam"
+      }
+    },
+    "hoian": {
+      "name": "Hoi An",
+      "local": "Hội An",
+      "currency": "VND",
+      "maps": "google",
+      "language": "vi",
+      "hotel": {
+        "name": "Little Riverside Hoi An",
+        "address": "09 Phan Boi Chau, Hoi An, Vietnam"
       }
     }
   },
   "days": [
     {
       "date": "2027-04-13",
-      "city": "seoul",
-      "title": "Annyeong, Seoul",
-      "travel": "El Al LY077 left Tel Aviv Mon 12 Apr at 23:45 and lands at Incheon at 15:20. AREX train or taxi to Insadong, about an hour.",
-      "morning": "Somewhere over Asia. Sleep if you can.",
-      "afternoon": "Land at Incheon 15:20, ride into Insadong and check in.",
-      "evening": "Stroll Ikseon-dong's hanok alleys, then a Korean barbecue dinner."
+      "city": "hanoi",
+      "title": "Arrival",
+      "travel": "Arkia lands at Hanoi about 16:30 (times not final yet). Taxi or Grab to the Old Quarter, about 45 minutes.",
+      "morning": "Arkia lands about 16:30",
+      "afternoon": "Taxi to the Old Quarter (about 45 min), check in",
+      "evening": "Walk around Hoan Kiem Lake; bun cha dinner"
     },
     {
       "date": "2027-04-14",
-      "city": "seoul",
-      "title": "Palaces and art",
-      "morning": "Changdeokgung palace and its Secret Garden (book the garden tour).",
-      "afternoon": "MMCA Seoul and the galleries of Samcheong-dong; the quiet lanes of Bukchon.",
-      "evening": "Gwangjang Market for mung-bean pancakes and dumplings."
+      "city": "hanoi",
+      "title": "Art and architecture",
+      "morning": "Temple of Literature, then the Vietnam Fine Arts Museum next door",
+      "afternoon": "French Quarter: Opera House, Metropole, colonial villas; egg coffee",
+      "evening": "Free street-food walk with a student guide (Hanoi Kids or Hanoi Free Tour Guides)"
     },
     {
       "date": "2027-04-15",
-      "city": "seoul",
-      "title": "Three architects and a spaceship",
-      "morning": "Leeum Museum in Hannam: buildings by Botta, Nouvel and Koolhaas.",
-      "afternoon": "Amorepacific HQ and museum by Chipperfield; Songeun art space by Herzog & de Meuron.",
-      "evening": "Zaha Hadid's DDP lit up, then bars in the old print alleys of Euljiro."
+      "city": "sapa",
+      "title": "Into the mountains",
+      "travel": "Limousine van from Hanoi to Sapa, about 5.5 hours.",
+      "morning": "Limousine van to Sapa (about 5.5 hours)",
+      "afternoon": "Check in, short walk around town",
+      "evening": "Spa and an early night"
     },
     {
       "date": "2027-04-16",
-      "city": "seoul",
-      "title": "Food and people",
-      "morning": "Korean cooking class with a market visit.",
-      "afternoon": "Mangwon Market, then a bike ride along the Han River.",
-      "evening": "Language-exchange evening in Hongdae."
+      "city": "sapa",
+      "title": "Big trek",
+      "morning": "Full-day trek with a Hmong or Red Dao guide, Lao Chai to Ta Van, about 12 km through rice terraces",
+      "afternoon": "Lunch at a village homestay",
+      "evening": "Dinner with a valley view"
     },
     {
       "date": "2027-04-17",
-      "city": "seoul",
-      "title": "Granite peaks and a sunset wall",
-      "morning": "Bukhansan hike to Baegundae peak. Join an English-speaking weekend group hike if one runs.",
-      "afternoon": "Recover in a bathhouse or a café in Seongsu-dong.",
-      "evening": "Seoul City Wall walk on Inwangsan at sunset. Flex option: a templestay overnight."
+      "city": "sapa",
+      "title": "Summit and soak",
+      "morning": "Fansipan cable car early (or a quieter hike to Ham Rong)",
+      "afternoon": "Red Dao herbal bath in Ta Phin village",
+      "evening": "Sapa night market"
     },
     {
       "date": "2027-04-18",
-      "city": "gyeongju",
-      "title": "Royal tombs by bike",
-      "travel": "KTX from Seoul Station to Singyeongju, about 2 hours. Bus or taxi into town.",
-      "morning": "KTX south and check in to the hanok.",
-      "afternoon": "Bikes to the royal tombs, Cheomseongdae observatory and Gyochon village.",
-      "evening": "Donggung Palace pond and Woljeonggyo bridge at dusk."
+      "city": "ninhbinh",
+      "title": "Travel day",
+      "travel": "Bus or private car from Sapa to Tam Coc, about 6 to 7 hours.",
+      "morning": "Bus or private car to Tam Coc (about 6 to 7 hours)",
+      "afternoon": "Arrive and settle in",
+      "evening": "Bike ride along the rice paddies at sunset"
     },
     {
       "date": "2027-04-19",
-      "city": "gyeongju",
-      "title": "Buddhas in the rock",
-      "morning": "Early start at Bulguksa temple and Seokguram grotto, before the buses.",
-      "afternoon": "Namsan hike through the Samneung valley's rock-carved Buddhas.",
-      "evening": "Cafés and dinner on Hwangridan-gil."
+      "city": "ninhbinh",
+      "title": "Karst valleys",
+      "morning": "Trang An boat trip through caves and temples (UNESCO), early",
+      "afternoon": "Rest, pool, or Bich Dong pagoda by bike",
+      "evening": "Climb the 500 steps of Hang Mua for sunset"
     },
     {
       "date": "2027-04-20",
-      "city": "busan",
-      "title": "To the sea",
-      "travel": "Train or bus to Busan, about 1 hour. Check in at Haeundae.",
-      "morning": "Short hop to Busan.",
-      "afternoon": "Haedong Yonggungsa, the temple on the sea rocks.",
-      "evening": "Haeundae beach promenade and market."
+      "city": "hoian",
+      "title": "Fly south",
+      "travel": "Car to Hanoi airport (about 2 h), fly to Da Nang (1h20), then drive to Hoi An.",
+      "morning": "Car to Hanoi airport (about 2 hours)",
+      "afternoon": "Fly to Da Nang (1h20), drive to Hoi An",
+      "evening": "Old town lanterns along the Thu Bon river"
     },
     {
       "date": "2027-04-21",
-      "city": "busan",
-      "title": "Cliffs and a lit-up bridge",
-      "morning": "Igidae coastal trail from the Oryukdo Skywalk, about 2.5 hours.",
-      "afternoon": "F1963: wire factory turned gallery, bookshop and tea house.",
-      "evening": "Gwangalli beach under the lit-up Gwangan Bridge."
+      "city": "hoian",
+      "title": "Cooking",
+      "morning": "Bike to Tra Que herb village; cooking class with a market tour",
+      "afternoon": "Free; tailor if you like",
+      "evening": "Dinner by the river"
     },
     {
       "date": "2027-04-22",
-      "city": "busan",
-      "title": "Islands, fish and a long soak",
-      "morning": "Huinnyeoul Culture Village and the cliff path on Yeongdo.",
-      "afternoon": "Jagalchi fish market, and seed-filled hotteok at BIFF Square.",
-      "evening": "Spa Land bathhouse at Centum City, then dinner."
+      "city": "hoian",
+      "title": "Ancient temples",
+      "morning": "My Son Cham temple ruins at sunrise",
+      "afternoon": "An Bang beach",
+      "evening": "Seafood in An Bang"
     },
     {
       "date": "2027-04-23",
-      "city": "hirosaki",
-      "title": "Chasing the blossoms north",
-      "travel": "The long one: fly Busan to Tokyo (about 2 h, flight to be booked), Hayabusa shinkansen to Shin-Aomori (about 3 h), local train to Hirosaki.",
-      "morning": "Fly Busan to Tokyo.",
-      "afternoon": "Shinkansen north. Ekiben lunch on the train.",
-      "evening": "Hotel hot-spring bath, then Hirosaki Park's blossoms lit up at night."
+      "city": "hoian",
+      "title": "Road trip",
+      "morning": "Hai Van Pass by car (or a motorbike tour as passenger)",
+      "afternoon": "Marble Mountains caves and pagodas",
+      "evening": "Relaxed evening in town"
     },
     {
       "date": "2027-04-24",
-      "city": "hirosaki",
-      "title": "Castle, moats, 2,600 cherry trees",
-      "morning": "Hirosaki Park at 6 am, in the calm, then Fujita Memorial Garden.",
-      "afternoon": "Hirosaki Museum of Contemporary Art; Meiji-era Western buildings and Maekawa modernism.",
-      "evening": "Festival food stalls and a small French bistro. Flex option: Kakunodate samurai street day trip."
+      "city": "hoian",
+      "title": "Crafts",
+      "morning": "Cam Thanh coconut forest by basket boat",
+      "afternoon": "Lantern-making workshop",
+      "evening": "Hoi An night market"
     },
     {
       "date": "2027-04-25",
-      "city": "hirosaki",
-      "title": "Aomori: the white dog and shamisen",
-      "morning": "Train to Aomori (45 min) and build-your-own seafood rice bowl at the fish market.",
-      "afternoon": "Aomori Museum of Art (Jun Aoki, Yoshitomo Nara) and Sannai-Maruyama next door.",
-      "evening": "Tsugaru shamisen live music in Aomori, then the train back."
+      "city": "hanoi",
+      "title": "Back north",
+      "travel": "Drive to Da Nang airport and fly to Hanoi (1h20).",
+      "morning": "Last swim or beach morning",
+      "afternoon": "Fly Da Nang to Hanoi",
+      "evening": "Dinner by West Lake"
     },
     {
       "date": "2027-04-26",
-      "city": "hirosaki",
-      "title": "Oirase Gorge",
-      "morning": "Bus from Aomori to Oirase Gorge (check the spring timetable).",
-      "afternoon": "Walk the gorge stream path towards Lake Towada. Any section works. Bring the bear bell.",
-      "evening": "Back to Hirosaki for a long hot-spring soak."
+      "city": "hanoi",
+      "title": "Culture",
+      "morning": "Vietnam Museum of Ethnology and its traditional houses",
+      "afternoon": "Vietnamese Women's Museum",
+      "evening": "Bia hoi (fresh beer) corner, or the water puppet show"
     },
     {
       "date": "2027-04-27",
-      "city": "tokyo",
-      "title": "Tokyo, the quiet side",
-      "travel": "Shinkansen to Tokyo, about 3.5 to 4 hours.",
-      "morning": "Train south.",
-      "afternoon": "Yanaka's old wooden streets and small craft shops.",
-      "evening": "Dinner in Nihonbashi."
-    },
-    {
-      "date": "2027-04-28",
-      "city": "tokyo",
-      "title": "Gardens, coffee, record shops",
-      "morning": "Kiyosumi Gardens and the Museum of Contemporary Art Tokyo.",
-      "afternoon": "Specialty coffee and galleries around Kiyosumi-Shirakawa.",
-      "evening": "Shimokitazawa's small bars and record shops."
-    },
-    {
-      "date": "2027-04-29",
-      "city": "tokyo",
-      "title": "Sayonara",
-      "travel": "Direct train from Nihonbashi to Narita, about 1 hour. El Al LY092 departs 10:35 and lands in Tel Aviv at 17:20 (operating day still to be confirmed). It's Showa Day, so leave early.",
-      "morning": "Train to Narita.",
-      "afternoon": "Flight home.",
-      "evening": "Land in Tel Aviv."
+      "city": "hanoi",
+      "title": "Departure",
+      "travel": "Leave for the airport around 16:30. Arkia departs about 19:40 and lands in Tel Aviv about 02:25.",
+      "morning": "Long Bien Bridge walk and Dong Xuan market",
+      "afternoon": "Last coffee; leave for the airport around 16:30",
+      "evening": "Arkia departs about 19:40"
     }
   ],
   "languages": {
-    "ko": {
-      "name": "Korean",
-      "local": "한국어",
+    "vi": {
+      "name": "Vietnamese",
+      "local": "Tiếng Việt",
       "phrases": [
         [
           "Hello",
-          "안녕하세요",
-          "an-nyeong-ha-se-yo"
+          "Xin chào",
+          "sin chow"
         ],
         [
           "Thank you",
-          "감사합니다",
-          "gam-sa-ham-ni-da"
+          "Cảm ơn",
+          "gahm un"
+        ],
+        [
+          "No thank you (to sellers)",
+          "Không, cảm ơn",
+          "khom, gahm un"
         ],
         [
           "Not spicy, please",
-          "안 맵게 해 주세요",
-          "an maep-ge hae ju-se-yo"
+          "Không cay",
+          "khom kai"
+        ],
+        [
+          "No ice, please",
+          "Không đá",
+          "khom dah"
         ],
         [
           "This one, please",
-          "이거 주세요",
-          "i-geo ju-se-yo"
+          "Cái này",
+          "kai nay"
         ],
         [
           "Two people",
-          "두 명이요",
-          "du myeong-i-yo"
-        ],
-        [
-          "Water, please",
-          "물 주세요",
-          "mul ju-se-yo"
-        ],
-        [
-          "It's delicious!",
-          "맛있어요!",
-          "ma-si-sseo-yo"
+          "Hai người",
+          "hai ngoo-ee"
         ],
         [
           "How much is it?",
-          "얼마예요?",
-          "eol-ma-ye-yo"
+          "Bao nhiêu tiền?",
+          "bow nyew tee-en"
+        ],
+        [
+          "Delicious!",
+          "Ngon quá!",
+          "ngon kwah"
         ],
         [
           "The bill, please",
-          "계산해 주세요",
-          "gye-san-hae ju-se-yo"
+          "Tính tiền",
+          "tin tee-en"
         ],
         [
-          "Where is the restroom?",
-          "화장실 어디예요?",
-          "hwa-jang-sil eo-di-ye-yo"
-        ],
-        [
-          "Could you take our photo?",
-          "사진 좀 찍어 주시겠어요?",
-          "sa-jin jom jji-geo ju-si-ge-sseo-yo"
-        ],
-        [
-          "We're from Israel",
-          "이스라엘에서 왔어요",
-          "i-seu-ra-el-e-seo wa-sseo-yo"
-        ],
-        [
-          "Cheers!",
-          "건배!",
-          "geon-bae"
-        ]
-      ]
-    },
-    "ja": {
-      "name": "Japanese",
-      "local": "日本語",
-      "phrases": [
-        [
-          "Hello",
-          "こんにちは",
-          "kon-ni-chi-wa"
-        ],
-        [
-          "Thank you",
-          "ありがとうございます",
-          "a-ri-ga-tō go-zai-mas"
-        ],
-        [
-          "Excuse me",
-          "すみません",
-          "su-mi-ma-sen"
-        ],
-        [
-          "This one, please",
-          "これをください",
-          "ko-re o ku-da-sai"
-        ],
-        [
-          "Two people",
-          "二人です",
-          "fu-ta-ri des"
-        ],
-        [
-          "It's delicious!",
-          "おいしい！",
-          "oi-shii"
-        ],
-        [
-          "How much is it?",
-          "いくらですか？",
-          "i-ku-ra des ka"
-        ],
-        [
-          "The bill, please",
-          "お会計お願いします",
-          "o-kai-kei o-ne-gai-shi-mas"
-        ],
-        [
-          "Where is the restroom?",
-          "トイレはどこですか？",
-          "toi-re wa do-ko des ka"
+          "Where is the toilet?",
+          "Nhà vệ sinh ở đâu?",
+          "nya vay sin uh dow"
         ],
         [
           "Could you take our photo?",
-          "写真を撮っていただけますか？",
-          "sha-shin o tot-te i-ta-da-ke-mas ka"
-        ],
-        [
-          "The blossoms are beautiful",
-          "桜がきれいですね",
-          "sa-ku-ra ga ki-rei des ne"
+          "Chụp giúp chúng tôi một tấm ảnh được không?",
+          "chup zoop choong toy mot tum ang duok khom"
         ],
         [
           "We're from Israel",
-          "イスラエルから来ました",
-          "i-su-ra-e-ru ka-ra ki-ma-shi-ta"
+          "Chúng tôi đến từ Israel",
+          "choong toy den tuh iz-ra-el"
         ],
         [
           "Cheers!",
-          "乾杯！",
-          "kan-pai"
+          "Một, hai, ba, dô!",
+          "mot, hai, ba, yo"
         ]
       ]
     }
   },
   "taxiNote": {
-    "ko": "이 호텔로 가 주세요. 감사합니다",
-    "ja": "このホテルまでお願いします。ありがとうございます"
+    "vi": "Làm ơn đưa chúng tôi đến khách sạn này. Cảm ơn!"
   },
   "emergency": [
     {
-      "place": "Korea",
-      "numbers": "Police 112 · Ambulance 119 · English tourist hotline 1330"
+      "place": "Vietnam",
+      "numbers": "Police 113 · Fire 114 · Ambulance 115"
     },
     {
-      "place": "Japan",
-      "numbers": "Police 110 · Ambulance 119"
+      "place": "Taxis",
+      "numbers": "Use the Grab app: the price is fixed before you ride."
     }
   ]
 }

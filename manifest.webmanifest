@@ -1,9 +1,9 @@
 {
-  "name": "Sakura Chase",
-  "short_name": "Sakura Chase",
+  "name": "Lantern Road",
+  "short_name": "Lantern Road",
   "display": "standalone",
-  "background_color": "#f3ede2",
-  "theme_color": "#f3ede2",
+  "background_color": "#f6efe1",
+  "theme_color": "#f6efe1",
   "icons": [
     {
       "src": "icon-192.png",

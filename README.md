@@ -1,6 +1,6 @@
-# Sakura Chase
+# Lantern Road (repo: sakura-chase)
 
-A deliberately small phone web app for Keren and Gabush's trip. Three screens:
+A deliberately small phone web app for Keren and Gabush's April 2027 trip to Vietnam. Three screens:
 
 - **Today**: the day's plan, tonight's hotel (with a big "show to taxi" card and directions), and arrows to look at other days. Before the trip it shows a countdown.
 - **Money**: add who paid for what; it keeps a running "who owes whom" in shekels. No accounts.
