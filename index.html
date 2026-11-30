@@ -10,387 +10,146 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Sakura Chase</title>
-</head>
-<body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
-/* Layout: one-column phone app on washi paper; ink-black type, vermilion seal accents; sticky top bar, fixed tab bar. */
+/* Three screens only: Today, Money, Phrases. Trip content lives in trip.json. */
 :root {
   --paper: #f3ede2; --card: #fbf8f1; --ink: #211c18; --muted: #6e655a; --line: #ded4c3;
-  --shu: #c63b2b; --shu-soft: #f6dfd6; --sakura: #d65f7e; --matcha: #557a48; --matcha-soft: #e3ead6; --seal: #c63b2b;
-  --c-seoul: #3f7a68; --c-gyeongju: #a3792a; --c-busan: #2c4f88; --c-hirosaki: #c9506d; --c-tokyo: #5a4a8c;
+  --shu: #c63b2b; --shu-soft: #f6dfd6; --matcha: #557a48; --matcha-soft: #e3ead6; --keren: #2c4f88; --gabush: #d65f7e;
   --f-display: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
   --f-body: "Zen Kaku Gothic New", "Hiragino Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-cjk: "Shippori Mincho B1", "Hiragino Mincho ProN", "Apple SD Gothic Neo", "Noto Serif KR", "Noto Sans KR", serif;
+  --f-local: "Shippori Mincho B1", "Hiragino Mincho ProN", "Apple SD Gothic Neo", "Noto Serif KR", serif;
+  color-scheme: light;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+@media (prefers-color-scheme: dark) { :root {
   --paper: #16130f; --card: #1f1b17; --ink: #f1eadf; --muted: #a59b8d; --line: #393129;
-  --shu: #e8664f; --shu-soft: #3b211b; --sakura: #ee8aa3; --matcha: #9cc08a; --matcha-soft: #23301f; --seal: #e8664f;
-  --c-seoul: #7cc0aa; --c-gyeongju: #d8ac55; --c-busan: #7f9fe0; --c-hirosaki: #ee8aa3; --c-tokyo: #a796e6; color-scheme: dark; } }
-:root[data-theme="dark"] {
-  --paper: #16130f; --card: #1f1b17; --ink: #f1eadf; --muted: #a59b8d; --line: #393129;
-  --shu: #e8664f; --shu-soft: #3b211b; --sakura: #ee8aa3; --matcha: #9cc08a; --matcha-soft: #23301f; --seal: #e8664f;
-  --c-seoul: #7cc0aa; --c-gyeongju: #d8ac55; --c-busan: #7f9fe0; --c-hirosaki: #ee8aa3; --c-tokyo: #a796e6; color-scheme: dark; }
-
+  --shu: #e8664f; --shu-soft: #3b211b; --matcha: #9cc08a; --matcha-soft: #23301f; --keren: #7f9fe0; --gabush: #ee8aa3; color-scheme: dark; } }
 * { box-sizing: border-box; }
-body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--f-body); -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--ink); font: 17px/1.55 var(--f-body); -webkit-tap-highlight-color: transparent; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
-.wrap { max-width: 560px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); padding-block: 10px calc(104px + env(safe-area-inset-bottom, 0px)); }
-h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; font-weight: 800; }
-h1 { font-size: 2.05rem; line-height: 1.15; }
-h2 { font-size: 1.35rem; line-height: 1.3; }
-h3 { font-size: 1.12rem; }
+.wrap { max-width: 540px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); padding-block: 12px calc(100px + env(safe-area-inset-bottom, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; font-weight: 800; text-wrap: balance; }
+h1 { font-size: 2rem; line-height: 1.15; } h2 { font-size: 1.3rem; } h3 { font-size: 1.1rem; }
 p { margin: 0; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
-a { color: inherit; }
 :focus-visible { outline: 2px solid var(--shu); outline-offset: 2px; }
-.muted { color: var(--muted); }
-.small { font-size: .88rem; }
-.eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); } .small { font-size: .9rem; } .tnum { font-variant-numeric: tabular-nums; }
+.label { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .stack { display: flex; flex-direction: column; gap: 16px; }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 18px; min-width: 0; position: relative; }
-.tnum { font-variant-numeric: tabular-nums; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px; min-width: 0; }
 
-/* top bar with a faint seigaiha wave band */
 .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
-.top::after { content: ""; position: absolute; inset: 0; background: var(--line); opacity: .55; pointer-events: none;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='none' stroke='black' stroke-width='1.1'%3E%3Ccircle cx='20' cy='20' r='18'/%3E%3Ccircle cx='20' cy='20' r='13'/%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3Ccircle cx='0' cy='10' r='18'/%3E%3Ccircle cx='0' cy='10' r='13'/%3E%3Ccircle cx='0' cy='10' r='8'/%3E%3Ccircle cx='40' cy='10' r='18'/%3E%3Ccircle cx='40' cy='10' r='13'/%3E%3Ccircle cx='40' cy='10' r='8'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 40px 20px;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='none' stroke='black' stroke-width='1.1'%3E%3Ccircle cx='20' cy='20' r='18'/%3E%3Ccircle cx='20' cy='20' r='13'/%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3Ccircle cx='0' cy='10' r='18'/%3E%3Ccircle cx='0' cy='10' r='13'/%3E%3Ccircle cx='0' cy='10' r='8'/%3E%3Ccircle cx='40' cy='10' r='18'/%3E%3Ccircle cx='40' cy='10' r='13'/%3E%3Ccircle cx='40' cy='10' r='8'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 40px 20px; }
-.top .wrap { padding-block: 12px 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
-.brand { font-family: var(--f-display); font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; background: var(--paper); padding-right: 8px; }
-.brand .hanko { width: 30px; height: 30px; border-radius: 5px; background: var(--shu); color: #fff; display: grid; place-items: center; font-size: 1rem; line-height: 1; transform: rotate(-4deg); }
-.who { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 5px 13px 5px 6px; display: flex; align-items: center; gap: 8px; font-size: .92rem; font-weight: 700; }
-.who .sdot { width: 8px; height: 8px; border-radius: 50%; }
-.avatar { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: .8rem; font-weight: 700; flex: none; }
-.av-Keren { background: var(--c-busan); } .av-Gabush { background: var(--sakura); }
+.top .wrap { padding-block: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { font-family: var(--f-display); font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; }
+.hanko { width: 30px; height: 30px; border-radius: 5px; background: var(--shu); color: #fff; display: grid; place-items: center; font-size: 1rem; transform: rotate(-4deg); font-family: var(--f-local); }
+.me { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .95rem; border: 0; background: none; padding: 0; }
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: .85rem; font-weight: 700; flex: none; }
+.av-0 { background: var(--keren); } .av-1 { background: var(--gabush); }
 
-/* bottom tabs: a kanji over a plain English word */
 nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--card); border-top: 1px solid var(--line);
   padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); }
-nav.tabs .in { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); }
-nav.tabs a { display: flex; flex-direction: column; align-items: center; gap: 0; padding: 6px 0 4px; color: var(--muted); text-decoration: none; font-size: .78rem; font-weight: 700; border-radius: 8px; }
-nav.tabs a .k { font-family: var(--f-cjk); font-size: 1.35rem; font-weight: 800; line-height: 1.3; }
+nav.tabs .in { max-width: 540px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); }
+nav.tabs a { display: flex; flex-direction: column; align-items: center; padding: 6px 0 4px; color: var(--muted); text-decoration: none; font-size: .85rem; font-weight: 700; }
+nav.tabs .k { font-family: var(--f-local); font-size: 1.4rem; font-weight: 800; line-height: 1.3; padding: 0 7px; border-radius: 5px; }
 nav.tabs a[aria-current="page"] { color: var(--shu); }
-nav.tabs a[aria-current="page"] .k { color: #fff; background: var(--shu); border-radius: 5px; padding: 0 6px; }
+nav.tabs a[aria-current="page"] .k { color: #fff; background: var(--shu); }
 
-/* hero */
-.hero { padding: 6px 0 2px; display: flex; flex-direction: column; gap: 8px; }
-.enso { position: relative; width: 210px; height: 190px; display: grid; place-items: center; margin: 4px 0 -6px -10px; }
-.enso svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.big-count { font-family: var(--f-display); font-weight: 800; font-size: 3.7rem; line-height: 1; color: var(--ink); position: relative; margin-left: -6px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 4px; padding: 3px 10px; font-size: .85rem; font-weight: 700; }
-.chip .dot { width: 8px; height: 8px; border-radius: 50%; }
-.clockline { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: .9rem; color: var(--muted); }
-.clockline b { color: var(--ink); font-size: 1.05rem; }
-
-/* route */
-.route svg { width: 100%; height: auto; display: block; overflow: visible; }
-.route text { font: 700 10.5px var(--f-body); fill: var(--muted); }
-.route .cur { fill: var(--ink); }
-
-/* day */
-.slot { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); align-items: start; }
-.slot:first-of-type { border-top: 0; padding-top: 0; }
-.slot:last-of-type { padding-bottom: 0; }
-.slot .when { font-family: var(--f-cjk); font-weight: 800; font-size: 1.05rem; color: var(--shu); writing-mode: vertical-rl; letter-spacing: .1em; justify-self: center; line-height: 1; }
-.slot .when small { display: none; }
-.travel { background: var(--matcha-soft); border-radius: 6px; padding: 14px 16px; display: flex; gap: 12px; }
-.travel svg { flex: none; width: 22px; height: 22px; color: var(--matcha); margin-top: 2px; }
-.maplinks { display: flex; flex-wrap: wrap; gap: 8px; }
-.maplinks a { font-size: .9rem; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; background: var(--card); }
-.daynav { display: flex; justify-content: space-between; gap: 10px; }
-.btn { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 11px 16px; font-weight: 700; font-size: .98rem; text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; }
+.stepper { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 8px; }
+.stepper button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 1.3rem; display: grid; place-items: center; }
+.stepper button:disabled { opacity: .3; cursor: default; }
+.stepper .mid { text-align: center; line-height: 1.3; }
+.stepper .mid b { display: block; font-size: 1.05rem; }
+.city { font-family: var(--f-local); color: var(--shu); font-weight: 800; }
+.slot { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.slot:first-child { border-top: 0; padding-top: 0; } .slot:last-child { padding-bottom: 0; }
+.slot .when { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.travel { background: var(--matcha-soft); border-radius: 8px; padding: 14px 16px; }
+.btn { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 12px 16px; font-weight: 700; font-size: 1rem; text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; min-height: 50px; flex: 1; }
 .btn.primary { background: var(--shu); border-color: var(--shu); color: #fff; }
-.btn:disabled { opacity: .4; cursor: default; }
-textarea, input[type=text], input[type=number], select { width: 100%; border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 12px 13px; min-height: 48px; font-size: 1rem; }
-textarea { resize: vertical; min-height: 72px; }
-.moment { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
-.moment p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.enso { position: relative; width: 200px; height: 180px; display: grid; place-items: center; margin: 0 auto -4px; }
+.enso svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.enso b { font-family: var(--f-display); font-size: 3.6rem; font-weight: 800; position: relative; }
+.center { text-align: center; }
 
-/* plan list */
-.city-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 10px; }
-.city-h h2 { display: flex; align-items: baseline; gap: 10px; }
-.city-h .cjk { font-family: var(--f-cjk); font-size: 1rem; color: var(--muted); }
-.dayrow { display: grid; grid-template-columns: 48px 1fr 14px; gap: 12px; align-items: center; padding: 13px 16px; text-decoration: none; color: var(--ink); border-top: 1px solid var(--line); }
-.dayrow:first-child { border-top: 0; }
-.dayrow .d { text-align: center; line-height: 1.05; }
-.dayrow .d b { font-family: var(--f-display); font-size: 1.5rem; display: block; }
-.dayrow .d span { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.dayrow.today { background: var(--shu-soft); }
-.list { padding: 0; overflow: hidden; }
-
-/* stamps */
-.stamps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.stamp { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 14px 8px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; min-width: 0; }
-.seal { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-cjk); font-size: 1.8rem; font-weight: 800; color: color-mix(in srgb, var(--muted) 55%, transparent); border: 2px dashed color-mix(in srgb, var(--muted) 45%, transparent); transition: transform .35s cubic-bezier(.2,1.6,.4,1); }
-.stamp.got .seal { color: #fff; background: var(--seal); border: 0; transform: rotate(-9deg); box-shadow: inset 0 0 0 3px var(--seal), inset 0 0 0 4.5px rgba(255,255,255,.75); }
-.stamp .lbl { font-size: .84rem; font-weight: 700; line-height: 1.3; }
-.stamp .by { font-size: .72rem; color: var(--muted); min-height: 1em; }
-.meter { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
-.meter i { display: block; height: 100%; background: var(--shu); border-radius: 999px; transition: width .6s; }
-
-/* money */
-.balance { font-family: var(--f-display); font-size: 1.75rem; font-weight: 800; line-height: 1.25; }
-.form-grid { display: grid; grid-template-columns: 1fr 112px; gap: 8px; }
-.seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--paper); }
-.seg button { flex: 1; border: 0; background: transparent; padding: 11px 4px; font-size: .95rem; font-weight: 700; color: var(--muted); min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+input[type=text], input[type=number], select { width: 100%; border: 1px solid var(--line); background: var(--paper); border-radius: 10px; padding: 12px 14px; min-height: 52px; font-size: 1.05rem; }
+.amount { display: grid; grid-template-columns: 1fr 120px; gap: 8px; }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--paper); }
+.seg button { flex: 1; border: 0; background: transparent; padding: 12px 4px; font-weight: 700; color: var(--muted); min-height: 50px; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.exp { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); }
+.q { font-weight: 700; }
+.balance { font-family: var(--f-display); font-size: 1.8rem; font-weight: 800; line-height: 1.25; }
+.balance em { font-style: normal; color: var(--shu); }
+.exp { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
 .exp:first-child { border-top: 0; }
 .exp .amt { text-align: right; font-weight: 700; }
-.x { border: 0; background: none; color: var(--muted); font-size: .8rem; padding: 4px 0; text-decoration: underline; }
-.conv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.conv div { background: var(--paper); border-radius: 6px; padding: 8px 10px; }
-.conv b { display: block; font-size: 1.08rem; }
-.lbl-q { font-weight: 700; font-size: .95rem; }
+.link { border: 0; background: none; color: var(--muted); font-size: .85rem; padding: 2px 0; text-decoration: underline; }
 
-/* phrases */
-.phrase { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 14px 0; border-top: 1px solid var(--line); text-align: left; width: 100%; background: none; border-left: 0; border-right: 0; border-bottom: 0; }
+.phrase { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 14px 0; border: 0; border-top: 1px solid var(--line); text-align: left; width: 100%; background: none; }
 .phrase:first-child { border-top: 0; }
-.phrase .native { font-family: var(--f-cjk); font-size: 1.3rem; font-weight: 800; }
-.phrase .rom { color: var(--shu); font-weight: 700; font-size: .92rem; }
-.phrase .show { grid-row: 1 / span 3; grid-column: 2; align-self: center; font-size: .78rem; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
-.showcard { position: fixed; inset: 0; z-index: 20; background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center;
+.phrase .native { font-family: var(--f-local); font-size: 1.3rem; font-weight: 800; }
+.phrase .rom { color: var(--shu); font-weight: 700; font-size: .95rem; }
+.phrase .go { grid-row: 1 / span 3; grid-column: 2; align-self: center; font-size: .8rem; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+.big { position: fixed; inset: 0; z-index: 20; background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center;
   padding: calc(24px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px)); }
-.showcard .native { font-family: var(--f-cjk); font-size: clamp(2.2rem, 11vw, 4.5rem); font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
-.check { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; padding: 11px 0; border-top: 1px solid var(--line); cursor: pointer; }
-.check:first-child { border-top: 0; }
-.check input { width: 22px; height: 22px; accent-color: var(--shu); margin: 2px 0 0; }
-.check.done span { color: var(--muted); text-decoration: line-through; }
+.big .native { font-family: var(--f-local); font-size: clamp(2rem, 10vw, 4.2rem); font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.big .btn { flex: none; min-width: 160px; }
 .sheet { position: fixed; inset: 0; z-index: 30; background: rgba(20,14,10,.45); display: grid; place-items: end center; }
-.sheet .card { width: min(560px, 100%); border-radius: 14px 14px 0 0; padding: 24px max(20px, env(safe-area-inset-right, 0px)) calc(26px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); }
+.sheet .card { width: min(540px, 100%); border-radius: 14px 14px 0 0; padding: 24px max(20px, env(safe-area-inset-right, 0px)) calc(26px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); }
 .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.pick button { border: 1px solid var(--line); background: var(--paper); border-radius: 10px; padding: 18px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-weight: 700; font-size: 1.05rem; }
+.pick button { border: 1px solid var(--line); background: var(--paper); border-radius: 12px; padding: 18px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-weight: 700; font-size: 1.05rem; }
 .pick .avatar { width: 48px; height: 48px; font-size: 1.2rem; }
-.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--paper); padding: 10px 18px; border-radius: 999px; font-size: .95rem; font-weight: 700; z-index: 40; }
-#petals { position: fixed; inset: 0; pointer-events: none; z-index: 35; width: 100%; height: 100%; }
-@media (prefers-reduced-motion: reduce) { .seal, .meter i { transition: none; } }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--paper); padding: 10px 18px; border-radius: 999px; font-weight: 700; z-index: 40; white-space: nowrap; }
 </style>
-
+</head>
+<body>
 <div class="top"><div class="wrap">
-  <div class="brand"><span class="hanko" aria-hidden="true">桜</span>Sakura Chase</div>
-  <button class="who" id="whoBtn" type="button" aria-label="Whose phone this is"></button>
+  <div class="brand"><span class="hanko" id="seal" aria-hidden="true">桜</span><span id="appName">Sakura Chase</span></div>
+  <button class="me" id="me" type="button"></button>
 </div></div>
-
-<main class="wrap" id="view" aria-live="polite"></main>
-
+<main class="wrap" id="view" aria-live="polite"><p class="muted">Loading your trip…</p></main>
 <nav class="tabs" aria-label="Sections"><div class="in">
   <a href="#today" data-tab="today"><span class="k" aria-hidden="true">今日</span>Today</a>
-  <a href="#plan" data-tab="plan"><span class="k" aria-hidden="true">旅</span>Plan</a>
-  <a href="#stamps" data-tab="stamps"><span class="k" aria-hidden="true">印</span>Stamps</a>
   <a href="#money" data-tab="money"><span class="k" aria-hidden="true">円</span>Money</a>
   <a href="#phrases" data-tab="phrases"><span class="k" aria-hidden="true">話</span>Phrases</a>
 </div></nav>
-<canvas id="petals" hidden></canvas>
-
 <script>
-/* ---------------- Trip data ---------------- */
-const START = "2027-04-13", END = "2027-04-29";
-const PEOPLE = ["Keren", "Gabush"];
-const CITIES = {
-  seoul:    { name: "Seoul", cjk: "서울", kr: true, from: "2027-04-13", to: "2027-04-18", stay: "Jongno / Anguk", weather: "Typical April: highs about 19°C, lows about 7°C, mostly dry and sunny.", food: "Mung-bean pancakes at Gwangjang, pork-belly barbecue, hand-cut noodle soup, fried chicken and beer.", tip: "Use Naver Map or Kakao Map. Google Maps barely works for walking and transit in Korea." },
-  gyeongju: { name: "Gyeongju", cjk: "경주", kr: true, from: "2027-04-18", to: "2027-04-20", stay: "Hwangridan-gil hanok", weather: "Typical April: highs about 20°C, cool evenings around 8°C.", food: "Hwangnam bread (red-bean pastry) and ssambap, rice with a dozen leaf wraps.", tip: "Rent bikes near the tombs. The centre is flat and easy." },
-  busan:    { name: "Busan", cjk: "부산", kr: true, from: "2027-04-20", to: "2027-04-23", stay: "Haeundae", weather: "Typical April: highs about 19°C, lows about 11°C, breezy by the sea.", food: "Dwaeji-gukbap (pork and rice soup), seed-filled ssiat hotteok, fresh fish at Jagalchi.", tip: "At the jjimjilbang you get a T-shirt-and-shorts uniform for the shared halls; the baths themselves are nude and separated by gender." },
-  hirosaki: { name: "Hirosaki", cjk: "弘前", kr: false, from: "2027-04-23", to: "2027-04-27", stay: "Near Hirosaki station or the park", weather: "Typical late April: 12 to 16°C by day, near freezing at night. Bring the down jacket.", food: "Aomori scallops, the nokke-don market rice bowl, Hirosaki apple pie, small French bistros.", tip: "Carry a bear bell on forest trails such as Oirase." },
-  tokyo:    { name: "Tokyo", cjk: "東京", kr: false, from: "2027-04-27", to: "2027-04-29", stay: "Nihonbashi or Kiyosumi-Shirakawa", weather: "Typical late April: highs about 20°C, lows about 11°C.", food: "Ramen, tonkatsu, yakitori; Tabelog scores above 3.5 are very good.", tip: "29 April is Showa Day, the start of Golden Week. Leave extra time for the airport." }
-};
-const CITY_ORDER = ["seoul", "gyeongju", "busan", "hirosaki", "tokyo"];
-const HOTELS = {
-  seoul:    { name: "Nine Tree by Parnas Seoul Insadong", address: "49 Insadong-gil, Jongno-gu, Seoul 03145" },
-  gyeongju: { name: "Hwangnamkwan Hanok Village", address: "1038 Poseok-ro, Gyeongju" },
-  busan:    { name: "Shilla Stay Haeundae", address: "46 Haeundae-ro 570beon-gil, Haeundae-gu, Busan" },
-  hirosaki: { name: "Dormy Inn Hirosaki", address: "71-1 Honcho, Hirosaki, Aomori 036-8203", note: "Natural hot-spring bath on site" },
-  tokyo:    { name: "Mitsui Garden Hotel Nihonbashi Premier", address: "3-4-4 Nihonbashimuromachi, Chuo-ku, Tokyo 103-0022" }
-};
-const DAYS = [
-  { date: "2027-04-13", city: "seoul", title: "Annyeong, Seoul",
-    travel: "El Al LY077 left Tel Aviv Mon 12 Apr at 23:45 and lands at Incheon at 15:20. AREX train or taxi to Insadong, about an hour.",
-    morning: "Somewhere over Asia. Sleep if you can.", afternoon: "Land at Incheon 15:20, ride into Insadong and check in.", evening: "Stroll Ikseon-dong's hanok alleys, then a Korean barbecue dinner.",
-    places: ["Ikseon-dong", "Insadong"] },
-  { date: "2027-04-14", city: "seoul", title: "Palaces and art",
-    morning: "Changdeokgung palace and its Secret Garden (book the garden tour).", afternoon: "MMCA Seoul and the galleries of Samcheong-dong; the quiet lanes of Bukchon.", evening: "Gwangjang Market for mung-bean pancakes and dumplings.",
-    places: ["Changdeokgung", "MMCA Seoul", "Bukchon Hanok Village", "Gwangjang Market"] },
-  { date: "2027-04-15", city: "seoul", title: "Three architects and a spaceship",
-    morning: "Leeum Museum in Hannam: buildings by Botta, Nouvel and Koolhaas.", afternoon: "Amorepacific HQ and museum by Chipperfield; Songeun art space by Herzog & de Meuron.", evening: "Zaha Hadid's DDP lit up, then bars in the old print alleys of Euljiro.",
-    places: ["Leeum Museum of Art", "Amorepacific Museum of Art", "Songeun", "Dongdaemun Design Plaza", "Euljiro"] },
-  { date: "2027-04-16", city: "seoul", title: "Food and people",
-    morning: "Korean cooking class with a market visit.", afternoon: "Mangwon Market, then a bike ride along the Han River.", evening: "Language-exchange evening in Hongdae.",
-    places: ["Mangwon Market", "Mangwon Hangang Park", "Hongdae"] },
-  { date: "2027-04-17", city: "seoul", title: "Granite peaks and a sunset wall",
-    morning: "Bukhansan hike to Baegundae peak. Join an English-speaking weekend group hike if one runs.", afternoon: "Recover in a bathhouse or a café in Seongsu-dong.", evening: "Seoul City Wall walk on Inwangsan at sunset. Flex option: a templestay overnight.",
-    places: ["Bukhansan Baegundae", "Seongsu-dong", "Inwangsan"] },
-  { date: "2027-04-18", city: "gyeongju", title: "Royal tombs by bike",
-    travel: "KTX from Seoul Station to Singyeongju, about 2 hours. Bus or taxi into town.",
-    morning: "KTX south and check in to the hanok.", afternoon: "Bikes to the royal tombs, Cheomseongdae observatory and Gyochon village.", evening: "Donggung Palace pond and Woljeonggyo bridge at dusk.",
-    places: ["Daereungwon", "Cheomseongdae", "Gyochon Hanok Village", "Donggung Palace and Wolji Pond", "Woljeonggyo"] },
-  { date: "2027-04-19", city: "gyeongju", title: "Buddhas in the rock",
-    morning: "Early start at Bulguksa temple and Seokguram grotto, before the buses.", afternoon: "Namsan hike through the Samneung valley's rock-carved Buddhas.", evening: "Cafés and dinner on Hwangridan-gil.",
-    places: ["Bulguksa", "Seokguram", "Samneung Valley", "Hwangridan-gil"] },
-  { date: "2027-04-20", city: "busan", title: "To the sea",
-    travel: "Train or bus to Busan, about 1 hour. Check in at Haeundae.",
-    morning: "Short hop to Busan.", afternoon: "Haedong Yonggungsa, the temple on the sea rocks.", evening: "Haeundae beach promenade and market.",
-    places: ["Haedong Yonggungsa", "Haeundae Beach", "Haeundae Market"] },
-  { date: "2027-04-21", city: "busan", title: "Cliffs and a lit-up bridge",
-    morning: "Igidae coastal trail from the Oryukdo Skywalk, about 2.5 hours.", afternoon: "F1963: wire factory turned gallery, bookshop and tea house.", evening: "Gwangalli beach under the lit-up Gwangan Bridge.",
-    places: ["Oryukdo Skywalk", "Igidae Coastal Walk", "F1963", "Gwangalli Beach"] },
-  { date: "2027-04-22", city: "busan", title: "Islands, fish and a long soak",
-    morning: "Huinnyeoul Culture Village and the cliff path on Yeongdo.", afternoon: "Jagalchi fish market, and seed-filled hotteok at BIFF Square.", evening: "Spa Land bathhouse at Centum City, then dinner.",
-    places: ["Huinnyeoul Culture Village", "Jagalchi Market", "BIFF Square", "Spa Land Centum City"] },
-  { date: "2027-04-23", city: "hirosaki", title: "Chasing the blossoms north",
-    travel: "The long one: fly Busan to Tokyo (about 2 h, flight to be booked), Hayabusa shinkansen to Shin-Aomori (about 3 h), local train to Hirosaki.",
-    morning: "Fly Busan to Tokyo.", afternoon: "Shinkansen north. Ekiben lunch on the train.", evening: "Hotel hot-spring bath, then Hirosaki Park's blossoms lit up at night.",
-    places: ["Hirosaki Park"] },
-  { date: "2027-04-24", city: "hirosaki", title: "Castle, moats, 2,600 cherry trees",
-    morning: "Hirosaki Park at 6 am, in the calm, then Fujita Memorial Garden.", afternoon: "Hirosaki Museum of Contemporary Art; Meiji-era Western buildings and Maekawa modernism.", evening: "Festival food stalls and a small French bistro. Flex option: Kakunodate samurai street day trip.",
-    places: ["Hirosaki Park", "Fujita Memorial Garden", "Hirosaki Museum of Contemporary Art"] },
-  { date: "2027-04-25", city: "hirosaki", title: "Aomori: the white dog and shamisen",
-    morning: "Train to Aomori (45 min) and build-your-own seafood rice bowl at the fish market.", afternoon: "Aomori Museum of Art (Jun Aoki, Yoshitomo Nara) and Sannai-Maruyama next door.", evening: "Tsugaru shamisen live music in Aomori, then the train back.",
-    places: ["Furukawa Fish Market Aomori", "Aomori Museum of Art", "Sannai-Maruyama"] },
-  { date: "2027-04-26", city: "hirosaki", title: "Oirase Gorge",
-    morning: "Bus from Aomori to Oirase Gorge (check the spring timetable).", afternoon: "Walk the gorge stream path towards Lake Towada. Any section works. Bring the bear bell.", evening: "Back to Hirosaki for a long hot-spring soak.",
-    places: ["Oirase Gorge", "Lake Towada"] },
-  { date: "2027-04-27", city: "tokyo", title: "Tokyo, the quiet side",
-    travel: "Shinkansen to Tokyo, about 3.5 to 4 hours.",
-    morning: "Train south.", afternoon: "Yanaka's old wooden streets and small craft shops.", evening: "Dinner in Nihonbashi.",
-    places: ["Yanaka Ginza", "Nihonbashi"] },
-  { date: "2027-04-28", city: "tokyo", title: "Gardens, coffee, record shops",
-    morning: "Kiyosumi Gardens and the Museum of Contemporary Art Tokyo.", afternoon: "Specialty coffee and galleries around Kiyosumi-Shirakawa.", evening: "Shimokitazawa's small bars and record shops.",
-    places: ["Kiyosumi Gardens", "Museum of Contemporary Art Tokyo", "Shimokitazawa"] },
-  { date: "2027-04-29", city: "tokyo", title: "Sayonara",
-    travel: "Direct train from Nihonbashi to Narita, about 1 hour. El Al LY092 departs 10:35 and lands in Tel Aviv at 17:20 (operating day still to be confirmed). It's Showa Day, so leave early.",
-    morning: "Train to Narita.", afternoon: "Flight home.", evening: "Land in Tel Aviv.",
-    places: [] }
-];
-const STAMPS = [
-  { id: "bindae", g: "빈", label: "Mung-bean pancake at Gwangjang", city: "seoul" },
-  { id: "wall", g: "성", label: "Sunset on the City Wall", city: "seoul" },
-  { id: "leeum", g: "미", label: "Leeum's three architects", city: "seoul" },
-  { id: "bukhan", g: "산", label: "A Bukhansan summit", city: "seoul" },
-  { id: "photobooth", g: "컷", label: "Four-cut photo booth", city: "seoul" },
-  { id: "friend", g: "友", label: "Made a local friend", city: "any" },
-  { id: "tombs", g: "릉", label: "Cycled the royal tombs", city: "gyeongju" },
-  { id: "seokguram", g: "불", label: "Seokguram before the buses", city: "gyeongju" },
-  { id: "hwangnam", g: "빵", label: "Ate Hwangnam bread", city: "gyeongju" },
-  { id: "igidae", g: "길", label: "Igidae cliff trail", city: "busan" },
-  { id: "jjimjil", g: "찜", label: "Survived the jjimjilbang", city: "busan" },
-  { id: "hotteok", g: "떡", label: "Seed hotteok, hot", city: "busan" },
-  { id: "sakura6", g: "桜", label: "Hirosaki Park at 6 am", city: "hirosaki" },
-  { id: "applepie", g: "林", label: "Three apple pies, rated", city: "hirosaki" },
-  { id: "oirase", g: "渓", label: "Walked Oirase Gorge", city: "hirosaki" },
-  { id: "onsen", g: "湯", label: "Mountain onsen soak", city: "hirosaki" },
-  { id: "nokke", g: "丼", label: "Built a nokke-don", city: "hirosaki" },
-  { id: "shamisen", g: "音", label: "Tsugaru shamisen live", city: "hirosaki" },
-  { id: "dog", g: "犬", label: "Met Nara's white dog", city: "hirosaki" },
-  { id: "yanaka", g: "谷", label: "Yanaka's old streets", city: "tokyo" },
-  { id: "records", g: "盤", label: "Found a record in Shimokita", city: "tokyo" }
-];
-const PREP = [
-  { id: "flights", t: "Book flights: Tel Aviv to Seoul, home from Tokyo (open-jaw)" },
-  { id: "hirosaki", t: "Book the Hirosaki hotel first; it sells out for the blossoms" },
-  { id: "hotels", t: "Book Seoul, Gyeongju hanok, Busan and Tokyo hotels" },
-  { id: "pus-tyo", t: "Book the Busan to Tokyo flight" },
-  { id: "keta", t: "Check Korea K-ETA for Israeli passports, apply a month before" },
-  { id: "insurance", t: "Travel insurance with medical cover" },
-  { id: "shinkansen", t: "Buy shinkansen tickets about a month ahead" },
-  { id: "classes", t: "Reserve the cooking class and one or two special dinners" },
-  { id: "esim", t: "eSIMs for both phones, and shared live location" },
-  { id: "apps", t: "Install Naver Map, Kakao T, GO taxi and Japan's Safety Tips app" },
-  { id: "cards", t: "Load T-money and Suica onto your phones" },
-  { id: "pack", t: "Pack layers, a light down jacket, good walking shoes, a bear bell" }
-];
-const PHRASES = {
-  ko: [
-    ["Hello", "안녕하세요", "an-nyeong-ha-se-yo"],
-    ["Thank you", "감사합니다", "gam-sa-ham-ni-da"],
-    ["Not spicy, please", "안 맵게 해 주세요", "an maep-ge hae ju-se-yo"],
-    ["This one, please", "이거 주세요", "i-geo ju-se-yo"],
-    ["Two people", "두 명이요", "du myeong-i-yo"],
-    ["Water, please", "물 주세요", "mul ju-se-yo"],
-    ["It's delicious!", "맛있어요!", "ma-si-sseo-yo"],
-    ["How much is it?", "얼마예요?", "eol-ma-ye-yo"],
-    ["The bill, please", "계산해 주세요", "gye-san-hae ju-se-yo"],
-    ["Where is the restroom?", "화장실 어디예요?", "hwa-jang-sil eo-di-ye-yo"],
-    ["Could you take our photo?", "사진 좀 찍어 주시겠어요?", "sa-jin jom jji-geo ju-si-ge-sseo-yo"],
-    ["We're from Israel", "이스라엘에서 왔어요", "i-seu-ra-el-e-seo wa-sseo-yo"],
-    ["Cheers!", "건배!", "geon-bae"]
-  ],
-  ja: [
-    ["Hello", "こんにちは", "kon-ni-chi-wa"],
-    ["Thank you", "ありがとうございます", "a-ri-ga-tō go-zai-mas"],
-    ["Excuse me", "すみません", "su-mi-ma-sen"],
-    ["This one, please", "これをください", "ko-re o ku-da-sai"],
-    ["Two people", "二人です", "fu-ta-ri des"],
-    ["It's delicious!", "おいしい！", "oi-shii"],
-    ["How much is it?", "いくらですか？", "i-ku-ra des ka"],
-    ["The bill, please", "お会計お願いします", "o-kai-kei o-ne-gai-shi-mas"],
-    ["Where is the restroom?", "トイレはどこですか？", "toi-re wa do-ko des ka"],
-    ["Could you take our photo?", "写真を撮っていただけますか？", "sha-shin o tot-te i-ta-da-ke-mas ka"],
-    ["The blossoms are beautiful", "桜がきれいですね", "sa-ku-ra ga ki-rei des ne"],
-    ["We're from Israel", "イスラエルから来ました", "i-su-ra-e-ru ka-ra ki-ma-shi-ta"],
-    ["Cheers!", "乾杯！", "kan-pai"]
-  ]
-};
-const DEFAULT_RATES = { KRW: 390, JPY: 41, USD: 0.27 }; // units per 1 ILS, approximate
-const CUR_SYM = { ILS: "₪", KRW: "₩", JPY: "¥", USD: "$" };
-
-/* ---------------- helpers ---------------- */
-const $ = (s, r = document) => r.querySelector(s);
+/* ---------- helpers ---------- */
+let T = null, PEOPLE = [];
+const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ls = { get(k, d) { try { const v = localStorage.getItem("sc:" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
              set(k, v) { try { localStorage.setItem("sc:" + k, JSON.stringify(v)); } catch {} } };
-const ymdIn = (tz, d = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
-const timeIn = (tz, d = new Date()) => new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit" }).format(d);
-const parseYmd = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
-const dayDiff = (a, b) => Math.round((parseYmd(b) - parseYmd(a)) / 864e5);
-const fmtDate = (s, opts) => new Date(parseYmd(s)).toLocaleDateString("en-GB", { timeZone: "UTC", ...opts });
-const todayLocal = () => ymdIn("Asia/Seoul");
-const mapUrl = (q, city) => CITIES[city].kr ? "https://map.naver.com/p/search/" + encodeURIComponent(q) : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q + " " + CITIES[city].name);
-const fmtMoney = (n, cur) => CUR_SYM[cur] + (cur === "KRW" || cur === "JPY" ? Math.round(n).toLocaleString("en-US") : (Math.round(n * 100) / 100).toLocaleString("en-US", { minimumFractionDigits: cur === "ILS" || cur === "USD" ? 0 : 0, maximumFractionDigits: 2 }));
+const ymdIn = tz => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+const timeIn = tz => new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit" }).format(new Date());
+const utc = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+const dayDiff = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);
+const fmtDate = (s, o) => new Date(utc(s)).toLocaleDateString("en-GB", { timeZone: "UTC", ...o });
+const today = () => ymdIn(T.timezone);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const cur = c => T.currencies[c];
+const money = (n, c) => cur(c).symbol + Number(n).toLocaleString("en-US", { maximumFractionDigits: cur(c).decimals, minimumFractionDigits: 0 });
+const toHome = (n, c) => n / cur(c).perHome;
+const mapUrl = (q, city) => T.cities[city].maps === "naver" ? "https://map.naver.com/p/search/" + encodeURIComponent(q) : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+let toastT; function toast(m) { document.querySelector(".toast")?.remove(); const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.append(t); clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 2200); }
 
-/* ---------------- shared store: db when available, this phone otherwise ---------------- */
-const COLS = ["expenses", "stamps", "journal", "prep", "settings"];
+/* ---------- storage: this phone, plus sync with the other phone ---------- */
+const COLS = ["expenses"];
 const Store = {
-  db: null, shared: false,
+  db: null,
   data: Object.fromEntries(COLS.map(c => [c, ls.get("col:" + c, {})])),
-  async init() {
-    try { this.db = window.claude?.use ? await window.claude.use("db") : null; } catch { this.db = null; }
-    if (!this.db) return;
-    this.shared = true;
-    for (const c of COLS) {
-      this.db.collection(c).onSnapshot(snap => {
-        const m = {}; snap.docs.forEach(d => { m[d.id] = d.data(); });
-        this.data[c] = m; ls.set("col:" + c, m); render();
-      }, () => {});
-    }
-    render();
-  },
-  all(c) { return this.data[c] || {}; },
-  get(c, id) { return this.all(c)[id]; },
   tomb: ls.get("tomb", {}),
-  set(c, id, v) {
-    v = { ...v, _ts: Date.now() };
-    this.data[c] = { ...this.all(c), [id]: v }; ls.set("col:" + c, this.data[c]);
-    if (this.tomb[c + "/" + id]) { delete this.tomb[c + "/" + id]; ls.set("tomb", this.tomb); }
-    Sync.changed();
-    if (this.db) this.db.collection(c).doc(id).set(v).catch(e => toast(e?.code === "not_granted" ? "Only people invited to edit can save" : "Saved on this phone; will sync later"));
-  },
-  del(c, id) {
-    const m = { ...this.all(c) }; delete m[id]; this.data[c] = m; ls.set("col:" + c, m);
-    this.tomb[c + "/" + id] = Date.now(); ls.set("tomb", this.tomb); Sync.changed();
-    if (this.db) this.db.collection(c).doc(id).delete().catch(() => {});
-  }
+  all(c) { return this.data[c] || {}; },
+  set(c, id, v) { v = { ...v, _ts: Date.now() }; this.data[c] = { ...this.all(c), [id]: v }; ls.set("col:" + c, this.data[c]); delete this.tomb[c + "/" + id]; ls.set("tomb", this.tomb); Sync.changed(); },
+  del(c, id) { const m = { ...this.all(c) }; delete m[id]; this.data[c] = m; ls.set("col:" + c, m); this.tomb[c + "/" + id] = Date.now(); ls.set("tomb", this.tomb); Sync.changed(); }
 };
-/* ---------------- sync between phones outside claude.ai ----------------
-   Both phones share one encrypted file on the "sync-data" branch of the app's own GitHub repo.
-   The sync link carries a GitHub access key (limited to this repo) and an encryption key, so the
-   file in the public repo is unreadable without the link. Each phone pulls the file, merges
-   document by document (newest _ts wins, deletions kept as tombstones) and pushes back when it differs. */
 const GH = { owner: "kerzaiden", repo: "sakura-chase", branch: "sync-data" };
 const b64u = { enc: buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""),
                dec: s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0)) };
@@ -423,7 +182,7 @@ const Remote = {
 };
 const Sync = {
   code: ls.get("sync2", null), state: "off", err: "", last: ls.get("syncLast", 0), busy: false, again: false, timer: null,
-  available() { return !Store.db && !window.claude; },
+  available() { return true; },
   parse(code) {
     const m = String(code || "").trim().match(/(?:sync=)?g[~.]([A-Za-z0-9_]{20,})[~.]([A-Za-z0-9_-]{40,})[~.]([A-Za-z0-9_-]{8,})/);
     if (!m) { try { return this.parse(decodeURIComponent(String(code || "").split("sync=")[1] || "")); } catch { return null; } }
@@ -473,329 +232,170 @@ const Sync = {
   join(code) { const s = this.parse(code); if (!s) return false; this.code = s.code; ls.set("sync2", this.code); this.run(); return true; },
   setState(st) { this.state = st; renderWho(); },
   init() {
-    if (!this.available()) return;
     const q = location.search.includes("sync=") ? location.search : "";
     if (q) {
       const me = new URLSearchParams(location.search).get("me");
-      if (PEOPLE.includes(me)) { who = me; ls.set("who", who); document.querySelector(".sheet")?.remove(); }
-      const had = this.code; if (this.join(q) && had !== this.code) setTimeout(() => toast(`Welcome${who ? ", " + who : ""}! You're connected.`), 600);
-      render(); // the sync link stays in the address bar so "Add to Home Screen" keeps it (iPhone home-screen apps have their own storage)
+      if (PEOPLE.includes(me)) { who = me; ls.set("who", who); }
+      const had = this.code; if (this.join(q) && had !== this.code) setTimeout(() => toast(`Welcome${who ? ", " + who : ""}!`), 600);
     }
-    renderWho();
     if (this.code) this.run();
     setInterval(() => { if (!document.hidden) this.run(); }, 20000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) this.run(); });
     addEventListener("online", () => this.run());
   }
 };
-const rates = () => ({ ...DEFAULT_RATES, ...(Store.get("settings", "rates") || {}) });
-const toILS = (amt, cur) => cur === "ILS" ? amt : amt / rates()[cur];
 
-/* ---------------- who is holding the phone ---------------- */
+/* ---------- who is holding the phone ---------- */
 let who = ls.get("who", null);
+const pIdx = p => Math.max(0, PEOPLE.indexOf(p));
+const avatar = p => `<span class="avatar av-${pIdx(p)}">${esc(p)[0]}</span>`;
 function renderWho() {
-  const b = $("#whoBtn");
-  const dot = typeof Sync !== "undefined" && Sync.code ? `<span class="sdot" title="${Sync.state === "error" ? "Not connected right now" : "Connected"}" style="background:${Sync.state === "error" ? "var(--seal)" : "var(--matcha)"}"></span>` : "";
-  b.innerHTML = who ? `<span class="avatar av-${who}">${who[0]}</span>${who}${dot}` : `<span class="avatar" style="background:var(--muted)">?</span>Who are you?`;
-  b.disabled = !!who; b.style.cursor = who ? "default" : "pointer";
+  const b = $("#me"); if (!b) return;
+  const dot = Sync.code ? `<span class="dot" title="${Sync.state === "error" ? "Offline" : "Connected"}" style="background:${Sync.state === "error" ? "var(--shu)" : "var(--matcha)"}"></span>` : "";
+  b.innerHTML = who ? `${avatar(who)}${esc(who)}${dot}` : `<span class="avatar" style="background:var(--muted)">?</span>Who are you?`;
+  b.disabled = !!who;
 }
 function pickWho() {
+  if (document.querySelector(".sheet")) return;
   const s = document.createElement("div"); s.className = "sheet";
-  s.innerHTML = `<div class="card stack" role="dialog" aria-modal="true" aria-label="Who is this phone"><h2>Who are you?</h2><p class="muted">Tap your name. You only do this once.</p>
-    <div class="pick">${PEOPLE.map(p => `<button type="button" data-p="${p}"><span class="avatar av-${p}">${p[0]}</span>${p}</button>`).join("")}</div></div>`;
-  s.addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) { who = b.dataset.p; ls.set("who", who); renderWho(); s.remove(); render(); } else if (e.target === s && who) s.remove(); });
+  s.innerHTML = `<div class="card stack" role="dialog" aria-modal="true" aria-label="Who are you"><h2>Who are you?</h2><p class="muted">Tap your name. You only do this once.</p>
+    <div class="pick">${PEOPLE.map(p => `<button type="button" data-p="${esc(p)}">${avatar(p)}${esc(p)}</button>`).join("")}</div></div>`;
+  s.onclick = e => { const b = e.target.closest("[data-p]"); if (b) { who = b.dataset.p; ls.set("who", who); s.remove(); renderWho(); render(); } };
   document.body.append(s);
 }
-$("#whoBtn").onclick = () => { if (!who) pickWho(); };
+$("#me").onclick = () => { if (!who) pickWho(); };
 
-/* ---------------- petals ---------------- */
-function petals(n = 46) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const c = $("#petals"); c.hidden = false; const dpr = devicePixelRatio || 1;
-  c.width = innerWidth * dpr; c.height = innerHeight * dpr; const x = c.getContext("2d"); x.scale(dpr, dpr);
-  const col = getComputedStyle(document.documentElement).getPropertyValue("--sakura").trim() || "#d9466f";
-  const ps = Array.from({ length: n }, () => ({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .5, r: 5 + Math.random() * 5, vy: 1.4 + Math.random() * 1.8, vx: -.6 + Math.random() * 1.2, a: Math.random() * 6, va: -.06 + Math.random() * .12, ph: Math.random() * 6 }));
-  const t0 = performance.now();
-  (function f(t) {
-    const el = t - t0; x.clearRect(0, 0, innerWidth, innerHeight);
-    x.globalAlpha = Math.max(0, Math.min(1, (3200 - el) / 600));
-    ps.forEach(p => { p.y += p.vy; p.x += p.vx + Math.sin((t / 400) + p.ph) * .7; p.a += p.va;
-      x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = col;
-      x.beginPath(); x.moveTo(0, -p.r); x.bezierCurveTo(p.r, -p.r, p.r * .8, p.r * .6, 0, p.r); x.bezierCurveTo(-p.r * .8, p.r * .6, -p.r, -p.r, 0, -p.r); x.fill(); x.restore(); });
-    if (el < 3200) requestAnimationFrame(f); else { x.clearRect(0, 0, innerWidth, innerHeight); c.hidden = true; }
-  })(t0);
-}
-let toastT;
-function toast(msg) { document.querySelector(".toast")?.remove(); const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.append(t); clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 2200); }
-
-/* ---------------- shared bits ---------------- */
-function routeSvg(curCity, progress) {
-  const xs = [14, 92, 160, 250, 326];
-  const idx = curCity ? CITY_ORDER.indexOf(curCity) : -1;
-  let s = `<svg viewBox="0 0 340 62" role="img" aria-label="Route: Seoul, Gyeongju, Busan, Hirosaki, Tokyo">`;
-  s += `<line x1="14" y1="20" x2="160" y2="20" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>`;
-  s += `<line x1="160" y1="20" x2="250" y2="20" stroke="var(--line)" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>`;
-  s += `<line x1="250" y1="20" x2="326" y2="20" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>`;
-  s += `<path d="M199 13.5l7 6.5-7 6.5M201 20h-8" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
-  if (progress > 0) {
-    const px = 14 + (326 - 14) * Math.min(1, progress);
-    s += `<line x1="14" y1="20" x2="${px}" y2="20" stroke="var(--sakura)" stroke-width="4" stroke-linecap="round" opacity=".85"/>`;
+/* ---------- Today ---------- */
+let dayIdx = null; // which day the stepper shows; null = follow the calendar
+function viewToday() {
+  const t = today(), D = T.days;
+  if (dayIdx === null && t < T.start) {
+    const n = dayDiff(t, T.start);
+    return `<section class="stack center" style="padding-top:8px">
+      <div class="enso"><svg viewBox="0 0 200 180" aria-hidden="true"><path d="M144 34 A75 75 0 1 0 165 66" fill="none" stroke="var(--shu)" stroke-width="11" stroke-linecap="round"/><path d="M140 30 A79 79 0 1 0 169 72" fill="none" stroke="var(--shu)" stroke-width="3" stroke-linecap="round" opacity=".45"/></svg><b class="tnum">${n}</b></div>
+      <h1>${n === 1 ? "sleep" : "sleeps"} until ${esc(T.departure.to)}</h1>
+      <p class="muted">${esc(T.tagline)}</p></section>
+    <div class="card stack" style="gap:6px"><span class="label">${esc(T.departure.label)}</span><p>${esc(T.departure.flight)}</p></div>
+    <button class="btn primary" type="button" data-day="0">Look through the plan</button>`;
   }
-  CITY_ORDER.forEach((c, i) => {
-    const on = i === idx;
-    s += `<circle cx="${xs[i]}" cy="20" r="${on ? 9 : 6}" fill="${on ? `var(--c-${c})` : "var(--card)"}" stroke="var(--c-${c})" stroke-width="3"/>`;
-    s += `<text x="${xs[i]}" y="48" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}" class="${on ? "cur" : ""}" dx="${i === 0 ? -6 : i === 4 ? 6 : 0}">${CITIES[c].name}</text>`;
-  });
-  return s + `</svg>`;
-}
-const cityChip = c => `<span class="chip" style="background:color-mix(in srgb, var(--c-${c}) 16%, transparent)"><span class="dot" style="background:var(--c-${c})"></span>${CITIES[c].name} <span style="font-family:var(--f-cjk);font-weight:500">${CITIES[c].cjk}</span></span>`;
-const avatar = p => `<span class="avatar av-${esc(p)}">${esc(p)[0]}</span>`;
-
-function clocks() {
-  return `<div class="clockline"><span>Here <b class="tnum">${timeIn("Asia/Seoul")}</b></span><span>Home in Tel Aviv <b class="tnum">${timeIn("Asia/Jerusalem")}</b></span></div>`;
-}
-
-function hotelCard(city) {
-  const h = HOTELS[city]; if (!h) return "";
-  return `<div class="card stack" style="gap:8px"><span class="eyebrow">Where we sleep tonight</span><h3>${esc(h.name)}</h3>
-    <p class="small muted" style="overflow-wrap:anywhere">${esc(h.address)}${h.note ? " · " + esc(h.note) : ""}</p>
-    <div class="row"><a class="btn" href="${mapUrl(h.name, city)}" target="_blank" rel="noopener">Directions ↗</a><button class="btn" type="button" data-hotel="${city}">Show to taxi driver</button></div></div>`;
-}
-function dayCard(day, { isToday } = {}) {
-  const i = DAYS.indexOf(day), c = CITIES[day.city];
-  const prev = DAYS[i - 1], next = DAYS[i + 1];
-  const slot = (k, w, t) => `<div class="slot"><span class="when" role="img" aria-label="${w}" title="${w}">${k}</span><p><b class="small muted" style="display:block;letter-spacing:.06em;text-transform:uppercase">${w}</b>${esc(t)}</p></div>`;
-  const moments = PEOPLE.map(p => {
-    const m = Store.get("journal", day.date + "_" + p);
-    if (p === who) return `<div class="moment">${avatar(p)}<div class="stack" style="gap:6px"><label class="small muted" for="mom-${day.date}">Yours. It saves by itself.</label>
-      <textarea id="mom-${day.date}" data-mom="${day.date}" placeholder="What was the best part of today?">${esc(m?.text || "")}</textarea></div></div>`;
-    return `<div class="moment">${avatar(p)}<p class="${m?.text ? "" : "muted small"}">${m?.text ? esc(m.text) : p + " hasn't written yet."}</p></div>`;
-  }).join("");
+  let i = dayIdx ?? D.findIndex(d => d.date === t);
+  if (i < 0) i = t > T.end ? D.length - 1 : 0;
+  const d = D[i], c = T.cities[d.city], h = c.hotel, isToday = d.date === t;
+  const slot = (w, x) => x ? `<div class="slot"><span class="when">${w}</span><p>${esc(x)}</p></div>` : "";
   return `
-  <section class="hero">
-    <div class="row">${cityChip(day.city)}<span class="eyebrow">Day ${i + 1} of ${DAYS.length}${isToday ? " · today" : ""}</span></div>
-    <h1>${esc(day.title)}</h1>
-    <p class="muted">${fmtDate(day.date, { weekday: "long", day: "numeric", month: "long" })}</p>
-  </section>
-  ${day.travel ? `<div class="travel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8.5 21l2-4M15.5 21l-2-4"/><circle cx="9" cy="14" r=".8" fill="currentColor"/><circle cx="15" cy="14" r=".8" fill="currentColor"/></svg><p><b>Moving day.</b> ${esc(day.travel)}</p></div>` : ""}
-  <div class="card">${slot("朝", "Morning", day.morning)}${slot("昼", "Afternoon", day.afternoon)}${slot("夜", "Evening", day.evening)}</div>
-  ${day.places.length ? `<div class="stack" style="gap:8px"><span class="eyebrow">Find it on the map</span><div class="maplinks">${day.places.map(p => `<a href="${mapUrl(p, day.city)}" target="_blank" rel="noopener">${esc(p)} ↗</a>`).join("")}</div></div>` : ""}
-  ${day.date === END ? "" : hotelCard(day.city)}
-  <div class="card stack" style="gap:10px"><span class="eyebrow">Good to know in ${esc(c.name)}</span>
+  <div class="stepper">
+    <button type="button" data-day="${i - 1}" ${i === 0 ? "disabled" : ""} aria-label="Previous day">‹</button>
+    <div class="mid"><b>${isToday ? "Today" : fmtDate(d.date, { weekday: "long" })}, ${fmtDate(d.date, { day: "numeric", month: "long" })}</b><span class="small muted">Day ${i + 1} of ${D.length} · <span class="city">${esc(c.local || "")}</span> ${esc(c.name)}</span></div>
+    <button type="button" data-day="${i + 1}" ${i === D.length - 1 ? "disabled" : ""} aria-label="Next day">›</button>
+  </div>
+  ${!isToday && t >= T.start && t <= T.end ? `<button class="link" type="button" data-day="today" style="align-self:center">Back to today</button>` : ""}
+  ${dayIdx !== null && t < T.start ? `<button class="link" type="button" data-day="today" style="align-self:center">Back to the countdown</button>` : ""}
+  <h1>${esc(d.title)}</h1>
+  ${d.travel ? `<div class="travel"><b>Moving day.</b> ${esc(d.travel)}</div>` : ""}
+  <div class="card">${slot("Morning", d.morning)}${slot("Afternoon", d.afternoon)}${slot("Evening", d.evening)}</div>
+  ${h && d.date !== T.end ? `<div class="card stack" style="gap:10px"><span class="label">Tonight we sleep at</span><h2>${esc(h.name)}</h2><p class="small muted" style="overflow-wrap:anywhere">${esc(h.address)}</p>
+    <div class="row"><button class="btn primary" type="button" data-taxi="${esc(d.city)}">Show to taxi</button><a class="btn" href="${mapUrl(h.name + " " + h.address, d.city)}" target="_blank" rel="noopener">Directions</a></div></div>` : ""}
+  ${t >= T.start && t <= T.end ? `<p class="small muted center">Here ${timeIn(T.timezone)} · ${esc(T.homeName)} ${timeIn(T.homeTimezone)}</p>` : ""}`;
+}
 
-    <p><b>Eat:</b> ${esc(c.food)}</p><p><b>Weather:</b> ${esc(c.weather)}</p><p><b>Tip:</b> ${esc(c.tip)}</p></div>
-  <div class="card stack"><h3>Best moment of the day</h3>${who ? moments : `<button class="btn" type="button" onclick="pickWho()">Tap here to write yours</button>`}</div>
-  <div class="daynav">
-    ${prev ? `<a class="btn" href="#day-${prev.date}">← ${fmtDate(prev.date, { day: "numeric", month: "short" })}</a>` : "<span></span>"}
-    ${next ? `<a class="btn" href="#day-${next.date}">${fmtDate(next.date, { day: "numeric", month: "short" })} →</a>` : "<span></span>"}
+/* ---------- Money ---------- */
+let form = ls.get("form", { cur: null, split: "half" });
+function viewMoney() {
+  const H = T.homeCurrency, [A, B] = PEOPLE;
+  const exps = Object.entries(Store.all("expenses")).map(([id, e]) => ({ id, ...e })).filter(e => cur(e.cur)).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  let net = 0; // > 0: B owes A
+  exps.forEach(e => { const v = toHome(Number(e.amount) || 0, e.cur), s = e.paidBy === A ? 1 : -1;
+    if (e.split === "half") net += s * v / 2; else if (e.split === "other") net += s * v; });
+  const bal = Math.abs(net) < 1 ? "We're even" : net > 0 ? `${esc(B)} owes ${esc(A)} <em class="tnum">${money(net, H)}</em>` : `${esc(A)} owes ${esc(B)} <em class="tnum">${money(-net, H)}</em>`;
+  const t = today(), dd = T.days.find(d => d.date === t) || T.days[0];
+  const c = form.cur && cur(form.cur) ? form.cur : T.cities[dd.city].currency;
+  return `
+  <section class="stack" style="gap:4px"><span class="label">Between us</span><div class="balance">${bal}</div></section>
+  <form class="card stack" style="gap:12px" id="add">
+    <label class="q" for="desc">What did you pay for?</label>
+    <input type="text" id="desc" placeholder="Dinner, taxi, tickets…" maxlength="80" autocomplete="off">
+    <label class="q" for="amt">How much?</label>
+    <div class="amount"><input type="number" id="amt" inputmode="decimal" placeholder="0" step="any" min="0">
+      <select id="cur" aria-label="Currency">${Object.entries(T.currencies).map(([k, v]) => `<option value="${k}" ${k === c ? "selected" : ""}>${v.symbol} ${v.name}</option>`).join("")}</select></div>
+    <p class="small muted tnum" id="inHome"></p>
+    <span class="q">For whom?</span>
+    <div class="seg" role="group" aria-label="For whom">${[["half", "Both of us"], ["mine", "Just me"]].map(([k, l]) => `<button type="button" data-split="${k}" aria-pressed="${form.split === k}">${l}</button>`).join("")}</div>
+    <button class="btn primary" type="submit">${who ? "Add · " + esc(who) + " paid" : "Add"}</button>
+  </form>
+  <div class="card"><h3 style="margin-bottom:4px">Paid so far</h3>
+    ${exps.length ? exps.map(e => `<div class="exp">${avatar(e.paidBy)}<div style="min-width:0"><b style="display:block;overflow-wrap:anywhere">${esc(e.desc || "Something")}</b><span class="small muted">${e.date ? fmtDate(e.date, { day: "numeric", month: "short" }) + " · " : ""}${e.split === "half" ? "both of us" : e.split === "other" ? "for the other" : "just " + esc(e.paidBy)}</span></div>
+      <div class="amt tnum">${money(e.amount, e.cur)}<br><button class="link" type="button" data-del="${e.id}">remove</button></div></div>`).join("") : `<p class="muted small" style="padding:6px 0">Nothing yet. Add your first payment above.</p>`}
   </div>`;
 }
-
-/* ---------------- views ---------------- */
-function viewToday() {
-  const t = todayLocal();
-  if (t < START) {
-    const n = dayDiff(t, START);
-    const done = PREP.filter(p => Store.get("prep", p.id)?.done).length;
-    return `
-    <section class="hero" style="padding-top:14px">
-      <span class="eyebrow">We fly Monday 12 April, 23:45</span>
-      <div class="enso"><svg viewBox="0 0 210 190" aria-hidden="true"><path d="M150 38 A78 78 0 1 0 172 70" fill="none" stroke="var(--shu)" stroke-width="11" stroke-linecap="round"/><path d="M146 34 A82 82 0 1 0 176 76" fill="none" stroke="var(--shu)" stroke-width="3" stroke-linecap="round" opacity=".45"/></svg><div class="big-count tnum">${n}</div></div>
-      <h1>${n === 1 ? "sleep" : "sleeps"} until Seoul</h1>
-      <p class="muted">17 days, 5 cities, 2 countries, and cherry blossoms waiting in the north. 13 to 29 April 2027.</p>
-    </section>
-    <div class="card route">${routeSvg(null, 0)}</div>
-    <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3>To do before we fly</h3><span class="muted small tnum">${done} of ${PREP.length}</span></div>
-      <div class="meter" style="margin-bottom:8px"><i style="width:${done / PREP.length * 100}%"></i></div>
-      ${PREP.map(p => { const d = Store.get("prep", p.id); return `<label class="check ${d?.done ? "done" : ""}"><input type="checkbox" data-prep="${p.id}" ${d?.done ? "checked" : ""}><span>${esc(p.t)}${d?.done && d.by ? ` <span class="small muted">· ${esc(d.by)}</span>` : ""}</span></label>`; }).join("")}
-    </div>
-    <a class="btn" href="#day-${START}" style="align-self:flex-start">See day 1 →</a>
-    ${shareNote()}`;
-  }
-  if (t > END) {
-    const mem = DAYS.map(d => ({ d, ms: PEOPLE.map(p => [p, Store.get("journal", d.date + "_" + p)?.text]).filter(x => x[1]) })).filter(x => x.ms.length);
-    const got = STAMPS.filter(s => Store.get("stamps", s.id)).length;
-    return `<section class="hero" style="padding-top:14px"><span class="eyebrow">Trip complete</span><h1>We did it.</h1>
-      <p class="muted">${got} of ${STAMPS.length} stamps collected. Here is what you wrote along the way.</p></section>
-      ${mem.length ? mem.map(({ d, ms }) => `<div class="card stack" style="gap:8px"><div class="row">${cityChip(d.city)}<span class="small muted">${fmtDate(d.date, { day: "numeric", month: "short" })} · ${esc(d.title)}</span></div>${ms.map(([p, tx]) => `<div class="moment">${avatar(p)}<p>${esc(tx)}</p></div>`).join("")}</div>`).join("") : `<p class="muted">No moments were written down. Time for another trip.</p>`}`;
-  }
-  const day = DAYS.find(d => d.date === t) || DAYS[0];
-  const progress = dayDiff(START, t) / dayDiff(START, END);
-  return `${clocks()}<div class="card route">${routeSvg(day.city, progress)}</div>${dayCard(day, { isToday: true })}`;
+function updateInHome() {
+  const el = $("#inHome"); if (!el) return;
+  const n = parseFloat($("#amt").value), c = $("#cur").value;
+  el.textContent = n > 0 && c !== T.homeCurrency ? "≈ " + money(toHome(n, c), T.homeCurrency) : "";
 }
 
-function shareNote() {
-  if (Sync.available()) return "";
-  return Store.shared ? "" : `<p class="small muted">Ticks, stamps and expenses are saved on this phone only right now. Open the app from the shared link while signed in to claude.ai to sync with each other.</p>`;
-}
-
-function viewPlan() {
-  const t = todayLocal();
-  return `<section class="hero"><span class="eyebrow">13 to 29 April 2027</span><h1>The route</h1></section>
-  <div class="card route">${routeSvg(t >= START && t <= END ? (DAYS.find(d => d.date === t) || {}).city : null, t >= START ? dayDiff(START, t > END ? END : t) / dayDiff(START, END) : 0)}</div>
-  ${CITY_ORDER.map(c => {
-    const ds = DAYS.filter(d => d.city === c), C = CITIES[c];
-    const nights = dayDiff(C.from, C.to);
-    return `<div class="city-h"><h2 style="color:var(--c-${c})">${C.name} <span class="cjk">${C.cjk}</span></h2><span class="small muted">${nights} night${nights > 1 ? "s" : ""}${c === "tokyo" ? " · fly home" : ""}</span></div>
-    <div class="card list">${ds.map(d => `<a class="dayrow ${d.date === t ? "today" : ""}" href="#day-${d.date}">
-      <span class="d"><span>${fmtDate(d.date, { weekday: "short" })}</span><b class="tnum">${fmtDate(d.date, { day: "numeric" })}</b></span>
-      <span style="min-width:0"><b style="display:block">${esc(d.title)}</b><span class="small muted">${d.travel ? "Travel day · " : ""}${esc(d.morning)}</span></span>
-      <span class="muted" aria-hidden="true">›</span></a>`).join("")}</div>`;
-  }).join("")}
-  <p class="small muted">Hotels and flights are the planned picks. Book them, then tick them off on the Today screen.</p>`;
-}
-
-function viewStamps() {
-  const got = STAMPS.filter(s => Store.get("stamps", s.id)).length;
-  return `<section class="hero"><span class="eyebrow">Stamp book</span><h1>${got} of ${STAMPS.length} collected</h1>
-    <p class="muted">Done one of these? Tap it to stamp it. Tap again to undo.</p>
-    <div class="meter"><i style="width:${got / STAMPS.length * 100}%"></i></div></section>
-  ${CITY_ORDER.concat("any").map(c => {
-    const ss = STAMPS.filter(s => s.city === c); if (!ss.length) return "";
-    return `<div class="stack" style="gap:8px"><span class="eyebrow">${c === "any" ? "Anywhere" : CITIES[c].name}</span><div class="stamps">${ss.map(s => {
-      const g = Store.get("stamps", s.id);
-      return `<button type="button" class="stamp ${g ? "got" : ""}" data-stamp="${s.id}" aria-pressed="${!!g}"><span class="seal" aria-hidden="true">${s.g}</span><span class="lbl">${esc(s.label)}</span><span class="by">${g ? esc(g.by || "") + (g.date ? " · " + fmtDate(g.date, { day: "numeric", month: "short" }) : "") : ""}</span></button>`;
-    }).join("")}</div></div>`;
-  }).join("")}
-  ${shareNote()}`;
-}
-
-let expForm = ls.get("expForm", { cur: "KRW", split: "half" });
-let convAmt = ls.get("convAmt", { amt: 10000, cur: "KRW" });
-function viewMoney() {
-  const exps = Object.entries(Store.all("expenses")).map(([id, e]) => ({ id, ...e })).sort((a, b) => (b.ts || 0) - (a.ts || 0));
-  let net = 0; const spent = { Keren: 0, Gabush: 0 };
-  exps.forEach(e => {
-    const v = toILS(Number(e.amount) || 0, e.cur); const other = PEOPLE.find(p => p !== e.paidBy);
-    if (e.split === "half") { net += (e.paidBy === "Keren" ? 1 : -1) * v / 2; spent[e.paidBy] += v / 2; spent[other] += v / 2; }
-    else if (e.split === "other") { net += (e.paidBy === "Keren" ? 1 : -1) * v; spent[other] += v; }
-    else spent[e.paidBy] += v;
-  });
-  const owe = Math.abs(net) < 1 ? `<span>All square</span>` : net > 0 ? `Gabush owes Keren <span style="color:var(--shu)" class="tnum">${fmtMoney(net, "ILS")}</span>` : `Keren owes Gabush <span style="color:var(--shu)" class="tnum">${fmtMoney(-net, "ILS")}</span>`;
-  const r = rates();
-  const ci = toILS(Number(convAmt.amt) || 0, convAmt.cur);
-  const targets = ["ILS", "KRW", "JPY", "USD"].filter(x => x !== convAmt.cur);
-  return `<section class="hero"><span class="eyebrow">Our wallet</span><div class="balance">${owe}</div>
-    <p class="muted small tnum">Spent so far: Keren ${fmtMoney(spent.Keren, "ILS")} · Gabush ${fmtMoney(spent.Gabush, "ILS")}</p></section>
-
-  <form class="card stack" style="gap:12px" id="expAdd"><h3>We paid for something</h3>
-    <label class="lbl-q" for="expDesc">What was it?</label>
-    <input type="text" id="expDesc" placeholder="e.g. Dinner at the market" maxlength="80" required>
-    <label class="lbl-q" for="expAmt">How much?</label>
-    <div class="form-grid"><input type="number" inputmode="decimal" id="expAmt" placeholder="0" step="any" min="0" required>
-      <select id="expCur" aria-label="Currency">${["KRW", "JPY", "ILS", "USD"].map(c => `<option value="${c}" ${c === expForm.cur ? "selected" : ""}>${CUR_SYM[c]} ${c === "KRW" ? "won" : c === "JPY" ? "yen" : c === "ILS" ? "shekel" : "dollar"}</option>`).join("")}</select></div>
-    <span class="lbl-q">Who was it for?</span>
-    <div class="seg" role="group" aria-label="Who was it for">${[["half", "Both of us"], ["mine", "Just me"]].map(([k, l]) => `<button type="button" data-split="${k}" aria-pressed="${(expForm.split === "mine" ? "mine" : "half") === k}">${l}</button>`).join("")}</div>
-    <button class="btn primary" type="submit">Add · ${who ? esc(who) + " paid" : "save"}</button>
-  </form>
-
-  <div class="card stack" style="gap:10px"><h3>How much is that?</h3>
-    <div class="form-grid"><input type="number" inputmode="decimal" id="convAmt" value="${esc(convAmt.amt)}" aria-label="Amount to convert">
-      <select id="convCur" aria-label="Currency">${["KRW", "JPY", "ILS", "USD"].map(c => `<option value="${c}" ${c === convAmt.cur ? "selected" : ""}>${CUR_SYM[c]} ${c}</option>`).join("")}</select></div>
-    <div class="conv tnum" id="convOut">${targets.map(c => `<div><span class="small muted">${c}</span><b>${fmtMoney(c === "ILS" ? ci : ci * r[c], c)}</b></div>`).join("")}</div>
-  </div>
-
-  <div class="card"><h3 style="margin-bottom:4px">What we've paid for</h3>
-    ${exps.length ? exps.map(e => `<div class="exp">${avatar(e.paidBy)}<div style="min-width:0"><b style="display:block;overflow-wrap:anywhere">${esc(e.desc)}</b><span class="small muted">${e.date ? fmtDate(e.date, { day: "numeric", month: "short" }) + " · " : ""}${e.split === "half" ? "for both of us" : e.split === "other" ? "for " + esc(PEOPLE.find(p => p !== e.paidBy)) : "just for " + esc(e.paidBy)}</span></div>
-      <div class="amt tnum">${fmtMoney(Number(e.amount), e.cur)}<br><button class="x" type="button" data-delexp="${e.id}">remove</button></div></div>`).join("") : `<p class="muted small" style="padding:8px 0">Nothing yet. Add your first payment above.</p>`}
-  </div>
-
-  ${who !== "Keren" ? "" : `<details class="card"><summary><b>Exchange rates</b> <span class="small muted">· per ₪1</span></summary>
-    <div class="stack" style="gap:8px;margin-top:10px">
-      ${["KRW", "JPY", "USD"].map(c => `<label class="form-grid" style="align-items:center"><span>${c} per ₪1</span><input type="number" step="any" inputmode="decimal" data-rate="${c}" value="${r[c]}"></label>`).join("")}
-      <p class="small muted">Only you see this. Defaults are rough estimates; update them when you land.</p></div></details>`}
-  ${shareNote()}`;
-}
-
-let phraseLang = ls.get("lang", null);
+/* ---------- Phrases ---------- */
+let lang = ls.get("lang", null);
 function viewPhrases() {
-  const t = todayLocal(); const d = DAYS.find(x => x.date === t);
-  const lang = phraseLang || (d && !CITIES[d.city].kr ? "ja" : "ko");
-  return `<section class="hero"><span class="eyebrow">Say it like a local</span><h1>${lang === "ko" ? "Korean" : "Japanese"} phrases</h1>
-    <p class="muted">Read the pink line out loud, or tap a phrase to show it big on your screen.</p></section>
-  <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="ko" aria-pressed="${lang === "ko"}">한국어 Korean</button><button type="button" data-lang="ja" aria-pressed="${lang === "ja"}">日本語 Japanese</button></div>
-  <div class="card" style="padding-block:4px">${PHRASES[lang].map(([en, n, rom], i) => `<button class="phrase" type="button" data-show="${lang}:${i}"><span class="small muted">${esc(en)}</span><span class="native">${n}</span><span class="rom">${rom}</span><span class="show">Show big</span></button>`).join("")}</div>
-  <div class="card stack" style="gap:6px"><h3>Emergency numbers</h3>
-    <p class="tnum"><b>Korea:</b> police 112 · ambulance 119 · English travel hotline 1330</p>
-    <p class="tnum"><b>Japan:</b> police 110 · ambulance 119</p>
-    <p class="small muted">For taxis use the Kakao T app in Korea and GO in Japan.</p></div>`;
+  const t = today(), d = T.days.find(x => x.date === t) || T.days[0];
+  const L = lang && T.languages[lang] ? lang : T.cities[d.city].language, langs = Object.entries(T.languages);
+  return `<section class="stack" style="gap:6px"><h1>Say it</h1><p class="muted">Read the red line out loud, or tap a phrase to show it big.</p></section>
+  ${langs.length > 1 ? `<div class="seg" role="group" aria-label="Language">${langs.map(([k, v]) => `<button type="button" data-lang="${k}" aria-pressed="${k === L}">${esc(v.name)}</button>`).join("")}</div>` : ""}
+  <div class="card" style="padding-block:4px">${T.languages[L].phrases.map(([en, n, rom], i) => `<button class="phrase" type="button" data-say="${L}:${i}"><span class="small muted">${esc(en)}</span><span class="native">${esc(n)}</span><span class="rom">${esc(rom)}</span><span class="go">Show</span></button>`).join("")}</div>
+  <div class="card stack" style="gap:6px"><h3>Emergency</h3>${T.emergency.map(e => `<p class="tnum"><b>${esc(e.place)}:</b> ${esc(e.numbers)}</p>`).join("")}</div>`;
 }
-
-function showPhrase(lang, i) { const [en, n, rom] = PHRASES[lang][i]; showCard(n, rom, en); }
-function showCard(n, rom, en, latin) {
-  const s = document.createElement("div"); s.className = "showcard"; s.setAttribute("role", "dialog"); s.setAttribute("aria-label", en);
-  s.innerHTML = `<div class="native" ${latin ? 'style="font-family:var(--f-display);font-size:clamp(1.8rem,8vw,3rem)"' : ""}>${esc(n)}</div><div style="font-size:1.25rem;color:var(--shu);font-weight:700">${esc(rom)}</div><div class="muted">${esc(en)}</div><button class="btn" type="button">Close</button>`;
+function showBig(n, sub, en) {
+  const s = document.createElement("div"); s.className = "big"; s.setAttribute("role", "dialog"); s.setAttribute("aria-label", en);
+  s.innerHTML = `<div class="native">${esc(n)}</div><div style="font-size:1.2rem;color:var(--shu);font-weight:700;overflow-wrap:anywhere">${esc(sub)}</div><div class="muted">${esc(en)}</div><button class="btn" type="button">Close</button>`;
   s.onclick = () => s.remove(); document.body.append(s); s.querySelector("button").focus();
 }
 
-/* ---------------- router ---------------- */
+/* ---------- router and events ---------- */
 function render() {
-  const h = (location.hash || "#today").slice(1);
-  let tab = h, html;
-  if (h.startsWith("day-")) { const d = DAYS.find(x => x.date === h.slice(4)); tab = "plan"; html = d ? dayCard(d, { isToday: d.date === todayLocal() }) : viewPlan(); }
-  else html = ({ today: viewToday, plan: viewPlan, stamps: viewStamps, money: viewMoney, phrases: viewPhrases }[h] || viewToday)();
-  const v = $("#view");
-  const active = document.activeElement; const keep = active && active.id && v.contains(active) ? { id: active.id, val: active.value, s: active.selectionStart } : null;
-  v.innerHTML = `<div class="stack">${html}</div>`;
-  if (keep) { const el = document.getElementById(keep.id); if (el) { el.value = keep.val; el.focus(); try { el.setSelectionRange(keep.s, keep.s); } catch {} } }
-  const cur = ["today", "plan", "stamps", "money", "phrases"].includes(tab) ? tab : "today";
-  document.querySelectorAll("nav.tabs a").forEach(a => { if (a.dataset.tab === cur) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (!T) return;
+  const tab = ["today", "money", "phrases"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "today";
+  const v = $("#view"), keep = document.activeElement?.id && v.contains(document.activeElement) ? { id: document.activeElement.id, val: document.activeElement.value } : null;
+  const saved = tab === "money" && $("#desc") ? { desc: $("#desc").value, amt: $("#amt").value } : null;
+  v.innerHTML = `<div class="stack">${({ today: viewToday, money: viewMoney, phrases: viewPhrases })[tab]()}</div>`;
+  if (saved && $("#desc")) { $("#desc").value = saved.desc; $("#amt").value = saved.amt; updateInHome(); }
+  if (keep) { const el = document.getElementById(keep.id); if (el) { el.value = keep.val; el.focus(); } }
+  document.querySelectorAll("nav.tabs a").forEach(a => a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  renderWho();
 }
-let lastHash = location.hash;
-addEventListener("hashchange", () => { render(); if (location.hash !== lastHash) scrollTo(0, 0); lastHash = location.hash; });
-
-/* ---------------- interactions ---------------- */
+addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
 document.addEventListener("click", e => {
-  const st = e.target.closest("[data-stamp]");
-  if (st) {
-    const id = st.dataset.stamp;
-    if (Store.get("stamps", id)) { Store.del("stamps", id); toast("Stamp removed"); }
-    else { Store.set("stamps", id, { by: who || "", date: todayLocal(), ts: Date.now() }); petals(); const n = STAMPS.filter(s => Store.get("stamps", s.id)).length; toast(n === STAMPS.length ? "Full stamp book. Legends." : "Stamped!"); }
-    render(); return;
-  }
-  const sp = e.target.closest("[data-split]"); if (sp) { expForm.split = sp.dataset.split; ls.set("expForm", expForm); render(); return; }
-  const lg = e.target.closest("[data-lang]"); if (lg) { phraseLang = lg.dataset.lang; ls.set("lang", phraseLang); render(); return; }
-  const ht = e.target.closest("[data-hotel]"); if (ht) { const h = HOTELS[ht.dataset.hotel]; showCard(h.name, h.address, ht.dataset.hotel === "hirosaki" || ht.dataset.hotel === "tokyo" ? "Please take us to this hotel. ありがとうございます" : "Please take us to this hotel. 감사합니다", true); return; }
-  const sh = e.target.closest("[data-show]"); if (sh) { const [l, i] = sh.dataset.show.split(":"); showPhrase(l, +i); return; }
-  const dx = e.target.closest("[data-delexp]");
-  if (dx) {
-    if (dx.dataset.confirm) { Store.del("expenses", dx.dataset.delexp); toast("Expense removed"); render(); }
-    else { dx.dataset.confirm = "1"; dx.textContent = "tap again to remove"; setTimeout(() => { if (dx.isConnected) { delete dx.dataset.confirm; dx.textContent = "remove"; } }, 3000); }
-  }
+  const dy = e.target.closest("[data-day]");
+  if (dy) { dayIdx = dy.dataset.day === "today" ? null : Math.max(0, Math.min(T.days.length - 1, +dy.dataset.day)); render(); scrollTo(0, 0); return; }
+  const tx = e.target.closest("[data-taxi]");
+  if (tx) { const c = T.cities[tx.dataset.taxi]; showBig(c.hotel.name, c.hotel.address, (T.taxiNote || {})[c.language] || "Please take us to this hotel."); return; }
+  const sp = e.target.closest("[data-split]"); if (sp) { form.split = sp.dataset.split; ls.set("form", form); document.querySelectorAll("[data-split]").forEach(b => b.setAttribute("aria-pressed", b === sp)); return; }
+  const lg = e.target.closest("[data-lang]"); if (lg) { lang = lg.dataset.lang; ls.set("lang", lang); render(); return; }
+  const sy = e.target.closest("[data-say]"); if (sy) { const [l, i] = sy.dataset.say.split(":"); const [en, n, rom] = T.languages[l].phrases[+i]; showBig(n, rom, en); return; }
+  const dl = e.target.closest("[data-del]");
+  if (dl) { if (dl.dataset.sure) { Store.del("expenses", dl.dataset.del); toast("Removed"); render(); } else { dl.dataset.sure = 1; dl.textContent = "tap again to remove"; setTimeout(() => { if (dl.isConnected) { delete dl.dataset.sure; dl.textContent = "remove"; } }, 3000); } }
 });
-document.addEventListener("change", e => {
-  const p = e.target.closest("[data-prep]");
-  if (p) { const done = p.checked; Store.set("prep", p.dataset.prep, { done, by: done ? who || "" : "", ts: Date.now() }); if (done && PREP.every(x => Store.get("prep", x.id)?.done)) petals(80); render(); return; }
-  const r = e.target.closest("[data-rate]");
-  if (r) { const v = parseFloat(r.value); if (v > 0) { Store.set("settings", "rates", { ...rates(), [r.dataset.rate]: v }); toast("Rate saved"); render(); } return; }
-  if (e.target.id === "expCur") { expForm.cur = e.target.value; ls.set("expForm", expForm); }
-  if (e.target.id === "convCur") { convAmt.cur = e.target.value; ls.set("convAmt", convAmt); render(); }
-  const m = e.target.closest("[data-mom]");
-  if (m) { const text = m.value.trim().slice(0, 600); Store.set("journal", m.dataset.mom + "_" + who, { text, by: who, ts: Date.now() }); toast("Moment saved"); }
-});
-document.addEventListener("input", e => {
-  if (e.target.id === "convAmt") {
-    convAmt.amt = e.target.value; ls.set("convAmt", convAmt);
-    const ci = toILS(Number(convAmt.amt) || 0, convAmt.cur), r = rates();
-    $("#convOut").innerHTML = ["ILS", "KRW", "JPY", "USD"].filter(x => x !== convAmt.cur).map(c => `<div><span class="small muted">${c}</span><b>${fmtMoney(c === "ILS" ? ci : ci * r[c], c)}</b></div>`).join("");
-  }
-});
+document.addEventListener("input", e => { if (e.target.id === "amt") updateInHome(); });
+document.addEventListener("change", e => { if (e.target.id === "cur") { form.cur = e.target.value; ls.set("form", form); updateInHome(); } });
 document.addEventListener("submit", e => {
-  if (e.target.id !== "expAdd") return; e.preventDefault();
+  if (e.target.id !== "add") return; e.preventDefault();
   if (!who) { pickWho(); return; }
-  const desc = $("#expDesc").value.trim(), amount = parseFloat($("#expAmt").value), cur = $("#expCur").value;
-  if (!desc || !(amount > 0)) { toast("Add a description and an amount"); return; }
-  Store.set("expenses", uid(), { desc: desc.slice(0, 80), amount, cur, paidBy: who, split: expForm.split, date: todayLocal(), ts: Date.now() });
-  expForm.cur = cur; ls.set("expForm", expForm); toast("Added"); render();
+  const amount = parseFloat($("#amt").value), c = $("#cur").value, desc = $("#desc").value.trim();
+  if (!(amount > 0)) { toast("Type how much it was"); $("#amt").focus(); return; }
+  Store.set("expenses", uid(), { desc: desc.slice(0, 80), amount, cur: c, paidBy: who, split: form.split, date: today(), ts: Date.now() });
+  $("#desc").value = ""; $("#amt").value = ""; toast("Added"); render();
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".showcard").forEach(s => s.remove()); });
 
-renderWho(); render();
-setTimeout(() => { if (!who) pickWho(); }, 500);
-Store.init();
-Sync.init();
-setInterval(() => { if (!document.hidden && (location.hash || "#today") === "#today" && !document.activeElement?.matches("textarea,input")) render(); }, 60000);
+/* ---------- start: load the trip, then sync ---------- */
+(async () => {
+  try { T = await (await fetch("trip.json", { cache: "no-cache" })).json(); ls.set("trip", T); }
+  catch { T = ls.get("trip", null); }
+  if (!T) { $("#view").innerHTML = `<p>Couldn't load the trip. Check your connection and reopen the app.</p>`; return; }
+  PEOPLE = T.people; document.title = T.name; $("#appName").textContent = T.name; $("#seal").textContent = T.seal || T.name[0];
+  if (!location.hash) history.replaceState(null, "", location.pathname + location.search + "#today");
+  Sync.init(); render();
+  if (!who) setTimeout(() => { if (!who) pickWho(); }, 300);
+  setInterval(() => { if (!document.hidden && !document.activeElement?.matches("input,select")) render(); }, 60000);
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
 </script>
-
 </body>
 </html>
